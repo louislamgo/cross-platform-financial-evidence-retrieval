@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "financial-evidence"
+version = "0.1.0"
+description = "Search and cite cross-platform financial evidence"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "bm25s>=0.2.14,<0.4",
+    "fastapi>=0.165,<1",
+    "jinja2>=3.1,<4",
+    "pydantic>=2.10,<3",
+    "pydantic-core>=2.27,<3",
+    "python-dotenv>=1.0,<2",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = ["httpx2>=2,<3", "pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.scripts]
+financial-evidence-load = "financial_evidence.integration.jsonl_loader:main"
+financial-evidence-web = "financial_evidence.web.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/financial_evidence"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data/samples/demo.jsonl" = "financial_evidence/demo.jsonl"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]

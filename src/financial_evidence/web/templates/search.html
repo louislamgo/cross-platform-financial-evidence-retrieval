@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Evidence Search</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+  <script src="{{ url_for('static', path='/search.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Financial Evidence Search</h1>
+      <p>Find evidence in filings, earnings calls, news, and company announcements.</p>
+    </header>
+
+    <form action="{{ url_for('search_page') }}" method="get">
+      <div class="question">
+        <label for="q">Company or event question</label>
+        <input id="q" name="q" type="search" required maxlength="500" value="{{ query }}"
+               aria-describedby="query-example">
+        <p id="query-example">Try “lowered revenue guidance” in the demo corpus.</p>
+      </div>
+      <div>
+        <label for="top_k">Maximum results</label>
+        <select id="top_k" name="top_k">
+          {% for size in ([5, 10, 20, 50, top_k] | unique | sort) %}
+          <option value="{{ size }}"{% if size == top_k %} selected{% endif %}>{{ size }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="sort">Order</label>
+        <select id="sort" name="sort">
+          <option value="relevance"{% if sort != "chronological" %} selected{% endif %}>Relevance</option>
+          <option value="chronological"{% if sort == "chronological" %} selected{% endif %}>Chronological (oldest first)</option>
+        </select>
+      </div>
+      <button type="submit">Search</button>
+    </form>
+    <p role="status" id="search-status"></p>
+
+    {% if error %}
+    <p role="alert" class="notice">{{ error }}</p>
+    {% endif %}
+    {% if unavailable %}
+    <p role="alert" class="notice">The corpus could not be loaded. Check the configured JSONL paths and server log.</p>
+    {% elif report.issues %}
+    <p class="notice">The corpus loaded with {{ report.issues | length }} import issue{% if report.issues | length != 1 %}s{% endif %}. See the server log for file and line details.</p>
+    {% endif %}
+    {% if report.incomplete_citations %}
+    <p class="notice">Some passages have incomplete citations.</p>
+    {% endif %}
+
+    {% if not unavailable and not error %}
+      {% if not report.documents %}
+      <p>The corpus is empty. Add records to a configured JSONL file, then restart the server.</p>
+      {% elif submitted and not query %}
+      <p>Enter a company or event question to search.</p>
+      {% elif submitted and not hits %}
+      <p>No passages match “{{ query }}”. Try a shorter query or terms that appear in the source.</p>
+      {% endif %}
+    {% endif %}
+
+    {% if hits %}
+    {% set source_labels = {
+      "news": "News",
+      "sec_filing": "SEC filing",
+      "earnings_call": "Earnings call",
+      "company_announcement": "Company announcement"
+    } %}
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">Evidence results</h2>
+      {% if sort == "chronological" %}
+      <p>Oldest first within the top BM25 matches. The original relevance ranks are shown. Undated passages appear last.</p>
+      {% else %}
+      <p>Ordered by BM25 relevance, highest first.</p>
+      {% endif %}
+      <ul class="results">
+        {% for hit in hits %}
+        {% set doc = hit.document %}
+        <li>
+          <article>
+            <div class="result-meta">
+              <span>{{ source_labels[doc.source_type.value] if doc.source_type else "Source type unavailable" }}</span>
+              <span>BM25 rank {{ hit.rank }} · score {{ "%.3f" | format(hit.score) }}</span>
+            </div>
+            <h3>{{ doc.title or "Untitled passage" }}</h3>
+            <p class="byline">
+              {{ doc.company or "Company unavailable" }}{% if doc.ticker %} ({{ doc.ticker }}){% endif %}
+              · {% if doc.citation_time %}
+              {{ "Published" if doc.published_at else "Observed" }}
+              <time datetime="{{ doc.citation_time.isoformat() }}">{{ doc.citation_time.strftime('%Y-%m-%d %H:%M UTC') }}</time>
+              {% else %}Date unavailable{% endif %}
+              {% if doc.section %}· {{ doc.section }}{% endif %}
+              {% if doc.speaker %}· {{ doc.speaker }}{% endif %}
+            </p>
+            <p class="passage">{{ doc.contents }}</p>
+            {% if doc.source_url %}
+            <a class="citation" href="{{ doc.source_url }}" referrerpolicy="no-referrer">{{ doc.source_url }}</a>
+            {% else %}
+            <p class="byline">Source URL unavailable</p>
+            {% endif %}
+            {% if doc.metadata.get("synthetic") is sameas true %}
+            <p class="byline">Invented demo passage</p>
+            {% endif %}
+          </article>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
