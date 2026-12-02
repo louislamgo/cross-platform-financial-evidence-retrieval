@@ -70,7 +70,7 @@ Use `--strict` for team handoff checks.
 | Team member | Responsibility | Status |
 | --- | --- | --- |
 | Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and smoke-tested with invented input |
-| Zechen Duan | Financial-news collection and preprocessing | [News handoff pending](docs/news.md) |
+| Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented; real corpus pending |
 | Shreyash Bhatkar | SEC filings and earnings-call processing | [Filing and transcript handoff pending](docs/sec-and-transcripts.md) |
 | Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [Benchmark and team QA pending](docs/evaluation.md) |
 
