@@ -221,3 +221,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local secrets and API-key files
+.env.*
+!.env.example
+secrets/
+credentials/
+credentials.*
+secrets.*
+api_key
+api_keys
+api-key
+api-keys
+api_key.*
+api_keys.*
+api-key.*
+api-keys.*
+*.pem
+*.key
+
+# Local corpora, generated search indexes, and evaluation output
+/data/raw/
+/data/processed/*
+!/data/processed/README.md
+/data/index/
+/indexes/
+/evaluation/results/*
+!/evaluation/results/README.md
+*.whl
+.DS_Store

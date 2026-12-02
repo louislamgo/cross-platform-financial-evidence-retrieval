@@ -1,2 +1,128 @@
-# cross-platform-financial-evidence-retrieval
-A web-based retrieval engine that ranks and presents cited financial evidence from news, SEC filings, and earnings-call transcripts.
+# Cross-Platform Financial Evidence Retrieval Engine
+
+A CS 410 web-based retrieval engine that ranks and presents cited financial
+evidence from news, SEC filings, and earnings-call transcripts. The current
+implementation searches a small invented corpus or local JSONL files supplied
+by teammates. Company announcements are also supported by the shared schema.
+
+## Run locally
+
+Use Python 3.11 or newer with pip. Run these commands from the repository root
+on macOS or Linux. On Windows PowerShell, create the environment with
+`py -3 -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1`.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+financial-evidence-load --strict
+financial-evidence-web
+```
+
+Open [the local search page](http://127.0.0.1:8000/) and enter
+`lowered revenue guidance`. The demo returns three passages. Switch from
+**Relevance** to **Chronological (oldest first)** to see the same passages in date
+order with their original BM25 ranks. Example.com citation URLs are placeholders
+for invented passages.
+
+```sh
+curl -fsS http://127.0.0.1:8000/health
+curl -fsS -G http://127.0.0.1:8000/ \
+  --data-urlencode 'q=lowered revenue guidance' \
+  --data-urlencode 'top_k=10' \
+  --data-urlencode 'sort=chronological'
+```
+
+For a different port or hot reload, run
+`python -m uvicorn financial_evidence.web.app:app --port 8001 --reload`.
+Runtime dependencies are BM25S, FastAPI, Jinja2, Pydantic, python-dotenv, and
+Uvicorn. The development extra installs pytest, HTTPX2, and Ruff. The demo
+requires no credentials, separate search service, or database.
+
+## Add team data
+
+1. Export one passage per line as UTF-8 JSONL. Supply a globally unique `id`,
+   `company`, `contents`, `source_type`, and a public HTTP(S) `source_url`.
+   Add timestamps and a title for useful citations. See the full
+   [document schema](docs/document-schema.md).
+2. Put permitted local outputs under `data/processed/`. Validate all intended
+   inputs together so the loader catches ID collisions across files.
+
+   ```sh
+   financial-evidence-load --strict data/processed/news.jsonl data/processed/sec.jsonl
+   ```
+
+3. Copy `.env.example` to `.env` and set `FINANCIAL_EVIDENCE_FILES` to the paths
+   to load (colon-separated on macOS and Linux, semicolon-separated on Windows).
+   List transcript or other handoff files the same way. Paths are relative to
+   the directory where you launch the command unless absolute. An exported
+   environment variable overrides the local `.env`. Restart the server after
+   changing files. Leaving the variable unset loads the bundled demo.
+
+The web importer also accepts minimal `id` and `contents` rows. Missing citation
+fields are shown as unavailable. The importer reports bad lines and duplicate
+IDs, keeps the first valid occurrence of each ID, and continues with usable
+records. The CLI returns a nonzero exit status when it encounters import issues.
+Use `--strict` for team handoff checks.
+
+## Implementation and ownership
+
+| Team member | Responsibility | Status |
+| --- | --- | --- |
+| Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and smoke-tested with invented input |
+| Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented; real corpus pending |
+| Shreyash Bhatkar | SEC filings and earnings-call processing | [Filing and transcript handoff pending](docs/sec-and-transcripts.md) |
+| Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [Benchmark and team QA pending](docs/evaluation.md) |
+
+### Architecture and layout
+
+`JSONL files → validated passages and import report → in-memory BM25 → FastAPI search page`
+
+| Path | Contents |
+| --- | --- |
+| `src/financial_evidence/models/`, `integration/` | Shared schema and JSONL loader |
+| `src/financial_evidence/retrieval/`, `web/` | BM25 search and server-rendered evidence cards |
+| `src/financial_evidence/collectors/`, `preprocessing/` | Reserved for team-owned ingestion work |
+| `data/samples/`, `data/processed/` | Invented demo and local handoff outputs |
+| `evaluation/` | Reserved for benchmark inputs, scripts, and results |
+| `tests/`, `docs/` | Automated checks, developer guides, and presentation outline |
+
+The index ranks passages using text and selected descriptive fields. The UI
+can then arrange the top matching passages from oldest to newest, using
+publication time when available and observation time otherwise. Undated
+passages appear last. See the [architecture](docs/architecture.md)
+and [developer workflow](docs/development.md).
+
+## Run checks
+
+```sh
+python -m pytest
+ruff check .
+ruff format --check .
+```
+
+See the [verification record](docs/development.md#verification-2026-11-27) for
+the actual run and the [presentation outline](docs/presentation.md) for a demo
+script and observed output.
+
+## Limitations and data use
+
+The baseline matches words without semantic expansion. It indexes passages in
+memory per process and reloads them at startup. The demo verifies that the
+pieces work together. Real-data coverage, relevance, and citation accuracy
+require teammate exports and benchmark judgments.
+
+Use invented, public-domain, licensed, or otherwise permitted text and respect
+the source's terms, including restrictions on transcript and article
+redistribution. Keep private material, credentials, API keys, large corpora,
+and generated outputs outside tracked files. The existing repository license
+covers the project code. Source documents retain their own terms. Search
+questions travel in the URL, so they may appear in browser history and access
+logs. Use the default local binding for classroom demonstrations.
+
+## Contribute
+
+Follow the directory and ownership handoffs above. Coordinate changes to the
+shared schema with the team, add a small invented fixture when a change needs
+coverage, and run the import and test commands before opening a review. Check
+`git status --short` before staging files.
