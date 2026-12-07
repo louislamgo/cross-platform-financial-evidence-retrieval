@@ -45,9 +45,10 @@ the ranks in order 3, 2, 1. Scores above are rounded as displayed in the app.
 - 33 automated tests passed. The live health endpoint reported four documents
   and zero import issues. These checks establish functionality on the
   invented corpus.
-- Zechen's news export and Shreyash's filing and transcript exports will
-  supply real passages. Lucy's benchmark and QA will measure relevance
-  and check citation accuracy on those exports.
+- Zechen's news export and Shreyash's filing and earnings exports supply
+  the real passages. The filing handoff is in
+  [sec-and-transcripts.md](sec-and-transcripts.md). Lucy's benchmark and QA
+  will measure relevance and check citation accuracy on those exports.
 - The baseline uses lexical matching and rebuilds its in-memory index on
   startup. See the [verification record](development.md#verification-2026-11-27)
   for the tested environment.
