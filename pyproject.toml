@@ -27,6 +27,8 @@ financial-evidence-load = "financial_evidence.integration.jsonl_loader:main"
 financial-evidence-web = "financial_evidence.web.app:main"
 financial-evidence-news = "financial_evidence.collectors.news.preprocess:main"
 financial-evidence-news-collect = "financial_evidence.collectors.news.gdelt:main"
+financial-evidence-sec = "financial_evidence.collectors.sec.preprocess:main"
+financial-evidence-earnings = "financial_evidence.collectors.transcripts.preprocess:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/financial_evidence"]
