@@ -14,7 +14,7 @@ on macOS or Linux. On Windows PowerShell, create the environment with
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[news,dev]"
 financial-evidence-load --strict
 financial-evidence-web
 ```
@@ -36,7 +36,8 @@ curl -fsS -G http://127.0.0.1:8000/ \
 For a different port or hot reload, run
 `python -m uvicorn financial_evidence.web.app:app --port 8001 --reload`.
 Runtime dependencies are BM25S, FastAPI, Jinja2, Pydantic, python-dotenv, and
-Uvicorn. The development extra installs pytest, HTTPX2, and Ruff. The demo
+Uvicorn. The development extra installs pytest, HTTPX2, and Ruff. The news
+extra installs the HTML extractor exercised by the full test suite. The demo
 requires no credentials, separate search service, or database.
 
 ## Add team data
@@ -45,19 +46,25 @@ requires no credentials, separate search service, or database.
    `company`, `contents`, `source_type`, and a public HTTP(S) `source_url`.
    Add timestamps and a title for useful citations. See the full
    [document schema](docs/document-schema.md).
-2. Put permitted local outputs under `data/processed/`. Validate all intended
-   inputs together so the loader catches ID collisions across files.
+2. Put permitted local outputs under `data/processed/`. Validate each export
+   to record its passage count, then validate all inputs together to catch ID
+   collisions across files.
 
    ```sh
-   financial-evidence-load --strict data/processed/news.jsonl data/processed/sec.jsonl
+   financial-evidence-load --strict data/processed/news.jsonl
+   financial-evidence-load --strict data/processed/sec.jsonl
+   financial-evidence-load --strict data/processed/earnings_calls.jsonl
+   financial-evidence-load --strict data/processed/news.jsonl data/processed/sec.jsonl data/processed/earnings_calls.jsonl
    ```
 
 3. Copy `.env.example` to `.env` and set `FINANCIAL_EVIDENCE_FILES` to the paths
    to load (colon-separated on macOS and Linux, semicolon-separated on Windows).
-   List transcript or other handoff files the same way. Paths are relative to
-   the directory where you launch the command unless absolute. An exported
+   Follow the three-file example in `.env.example`. Paths are relative to the
+   directory where you launch the command unless absolute. An exported
    environment variable overrides the local `.env`. Restart the server after
-   changing files. Leaving the variable unset loads the bundled demo.
+   changing files or configuration. Leaving the variable unset loads the bundled
+   demo. When the server starts, check `/health` and verify a known passage and
+   its citation in each search order.
 
 The web importer also accepts minimal `id` and `contents` rows. Missing citation
 fields are shown as unavailable. The importer reports bad lines and duplicate
@@ -69,7 +76,7 @@ Use `--strict` for team handoff checks.
 
 | Team member | Responsibility | Status |
 | --- | --- | --- |
-| Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and smoke-tested with invented input |
+| Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and verified with three separate invented exports |
 | Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented; real corpus pending |
 | Shreyash Bhatkar | SEC filings and earnings-call processing | [Filing and transcript handoff pending](docs/sec-and-transcripts.md) |
 | Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [Benchmark and team QA pending](docs/evaluation.md) |
@@ -82,7 +89,7 @@ Use `--strict` for team handoff checks.
 | --- | --- |
 | `src/financial_evidence/models/`, `integration/` | Shared schema and JSONL loader |
 | `src/financial_evidence/retrieval/`, `web/` | BM25 search and server-rendered evidence cards |
-| `src/financial_evidence/collectors/`, `preprocessing/` | Reserved for team-owned ingestion work |
+| `src/financial_evidence/collectors/`, `preprocessing/` | News pipeline and directories for the remaining team ingestion work |
 | `data/samples/`, `data/processed/` | Invented demo and local handoff outputs |
 | `evaluation/` | Reserved for benchmark inputs, scripts, and results |
 | `tests/`, `docs/` | Automated checks, developer guides, and presentation outline |
@@ -101,7 +108,7 @@ ruff check .
 ruff format --check .
 ```
 
-See the [verification record](docs/development.md#verification-2026-11-27) for
+See the [verification record](docs/development.md#mixed-source-verification) for
 the actual run and the [presentation outline](docs/presentation.md) for a demo
 script and observed output.
 

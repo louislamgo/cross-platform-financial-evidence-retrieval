@@ -42,12 +42,14 @@ the ranks in order 3, 2, 1. Scores above are rounded as displayed in the app.
 
 ## Slide 4 · Verification and handoff
 
-- 33 automated tests passed. The live health endpoint reported four documents
-  and zero import issues. These checks establish functionality on the
-  invented corpus.
+- The full suite passed 42 tests. The combined-source follow-up loaded
+  one invented passage per source from three separate JSONL files,
+  including news processed by Zechen's CLI. The live search for the same
+  query showed three citations and kept the original ranks in chronology
+  (filing at rank 2, call at rank 1, news at rank 3).
 - Zechen's news export and Shreyash's filing and transcript exports will
   supply real passages. Lucy's benchmark and QA will measure relevance
   and check citation accuracy on those exports.
 - The baseline uses lexical matching and rebuilds its in-memory index on
-  startup. See the [verification record](development.md#verification-2026-11-27)
+  startup. See the [verification record](development.md#mixed-source-verification)
   for the tested environment.
