@@ -26,6 +26,19 @@ HTML template, CSS, and JavaScript in the distribution wheel.
    source type, timestamp, and link against the source. Use a permitted
    sample when sharing reproducible examples in the repository.
 
+For three exports on macOS or Linux, run these commands from the repository
+root. On Windows, use semicolons between the file paths when setting
+`FINANCIAL_EVIDENCE_FILES` in `.env`.
+
+```sh
+financial-evidence-load --strict data/processed/news.jsonl
+financial-evidence-load --strict data/processed/sec.jsonl
+financial-evidence-load --strict data/processed/earnings_calls.jsonl
+export FINANCIAL_EVIDENCE_FILES=data/processed/news.jsonl:data/processed/sec.jsonl:data/processed/earnings_calls.jsonl
+financial-evidence-load --strict
+financial-evidence-web
+```
+
 ## Tests and code review
 
 ```sh

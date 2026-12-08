@@ -46,25 +46,20 @@ requires no credentials, separate search service, or database.
    `company`, `contents`, `source_type`, and a public HTTP(S) `source_url`.
    Add timestamps and a title for useful citations. See the full
    [document schema](docs/document-schema.md).
-2. Put permitted local outputs under `data/processed/`. Validate each export
-   to record its passage count, then validate all inputs together to catch ID
-   collisions across files.
+2. Put permitted local outputs under `data/processed/`. Validate all intended
+   inputs together so the loader catches ID collisions across files.
 
    ```sh
-   financial-evidence-load --strict data/processed/news.jsonl
-   financial-evidence-load --strict data/processed/sec.jsonl
-   financial-evidence-load --strict data/processed/earnings_calls.jsonl
-   financial-evidence-load --strict data/processed/news.jsonl data/processed/sec.jsonl data/processed/earnings_calls.jsonl
+   financial-evidence-load --strict data/processed/news.jsonl data/processed/sec.jsonl
    ```
 
 3. Copy `.env.example` to `.env` and set `FINANCIAL_EVIDENCE_FILES` to the paths
    to load (colon-separated on macOS and Linux, semicolon-separated on Windows).
-   Follow the three-file example in `.env.example`. Paths are relative to the
-   directory where you launch the command unless absolute. An exported
-   environment variable overrides the local `.env`. Restart the server after
-   changing files or configuration. Leaving the variable unset loads the bundled
-   demo. When the server starts, check `/health` and verify a known passage and
-   its citation in each search order.
+   Follow the [three-file example](docs/development.md#working-with-team-exports).
+   Paths are relative to the directory where you launch the command unless
+   absolute. An exported environment variable overrides the local `.env`.
+   Restart the server after changing files or configuration. Leaving the
+   variable unset loads the bundled demo.
 
 The web importer also accepts minimal `id` and `contents` rows. Missing citation
 fields are shown as unavailable. The importer reports bad lines and duplicate
