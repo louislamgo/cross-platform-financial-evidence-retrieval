@@ -52,7 +52,8 @@ requires no credentials, separate search service, or database.
    inputs together so the loader catches ID collisions across files.
 
    ```sh
-   financial-evidence-load --strict data/processed/news.jsonl data/processed/sec.jsonl
+   financial-evidence-load --strict \
+     data/processed/news.jsonl data/processed/sec.jsonl data/processed/earnings_calls.jsonl
    ```
 
 3. Copy `.env.example` to `.env` and set `FINANCIAL_EVIDENCE_FILES` to the paths
@@ -68,13 +69,35 @@ IDs, keeps the first valid occurrence of each ID, and continues with usable
 records. The CLI returns a nonzero exit status when it encounters import issues.
 Use `--strict` for team handoff checks.
 
+## SEC filings and earnings calls
+
+Install from the repository root with the news extra and the dev extra, then
+declare a SEC user agent. The collectors read companies and event windows only
+from `config/events.json`. The checked-in list is a placeholder.
+
+```sh
+python -m pip install ".[news,dev]"
+export SEC_EDGAR_USER_AGENT="Your Name you@example.com"
+financial-evidence-sec --config config/events.json --output data/processed/sec.jsonl
+financial-evidence-earnings --config config/events.json --output data/processed/earnings_calls.jsonl
+financial-evidence-load --strict data/processed/sec.jsonl data/processed/earnings_calls.jsonl
+python -m pytest
+ruff check .
+ruff format --check .
+```
+
+Raw EDGAR downloads land in `data/raw/sec/`. Passage exports land in
+`data/processed/`. Both directories are gitignored. The
+[SEC and earnings handoff](docs/sec-and-transcripts.md) records the sources,
+the record counts + the transcript limits from the 2026-12-07 run.
+
 ## Implementation and ownership
 
 | Team member | Responsibility | Status |
 | --- | --- | --- |
 | Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and smoke-tested with invented input |
 | Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented; seven real headline records exported, full-text corpus pending |
-| Shreyash Bhatkar | SEC filings and earnings-call processing | [Filing and transcript handoff pending](docs/sec-and-transcripts.md) |
+| Shreyash Bhatkar | SEC filings and earnings-call processing | [SEC and earnings handoff](docs/sec-and-transcripts.md) |
 | Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [Benchmark and team QA pending](docs/evaluation.md) |
 
 ### Architecture and layout
