@@ -1,0 +1,5 @@
+{"query_id":"demo-q001","query":"lowered revenue guidance","intent":"Find evidence that the company lowered its revenue guidance."}
+{"query_id":"demo-q002","query":"why did Example Harbor lower its revenue outlook","intent":"Find explanations for the reduction in the company's revenue outlook."}
+{"query_id":"demo-q003","query":"delayed orders canceled contracts","intent":"Determine whether delayed customer orders were canceled or shifted in time."}
+{"query_id":"demo-q004","query":"weatherproof harbor sensor launch","intent":"Find evidence about the new harbor sensor and its planned rollout."}
+{"query_id":"demo-q005","query":"stock decline delayed orders","intent":"Find evidence connecting the stock decline with delayed orders and the revised outlook."}

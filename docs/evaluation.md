@@ -2,6 +2,12 @@
 
 **Owner** Lucy Zhou
 
+A runnable synthetic benchmark and draft demo judgments are available. Each run
+generates a citation QA worksheet tied to the frozen inputs. Start with the
+[benchmark guide](../evaluation/README.md).
+These prepare the workflow; the acceptance criteria below still require the
+fixed combined real corpus, reviewed judgments, and actual citation QA.
+
 - [ ] Define benchmark queries, a frozen corpus version, and relevance
       judgments keyed by stable passage ID.
 - [ ] Implement and run the agreed relevance metrics and citation checks.
