@@ -1,0 +1,98 @@
+{
+  "placeholder": true,
+  "note": "Placeholder company and event list. The team has not locked the agreed events. Replace this file with the final list. The SEC collector and the earnings collector read only this file.",
+  "companies": [
+    {
+      "company": "Apple Inc.",
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "events": [
+        {
+          "name": "Q2 FY2026 earnings",
+          "start": "2026-04-30",
+          "end": "2026-05-01"
+        },
+        {
+          "name": "Q3 FY2026 earnings",
+          "start": "2026-07-30",
+          "end": "2026-07-31"
+        },
+        {
+          "name": "Q4 FY2026 earnings",
+          "start": "2026-11-02",
+          "end": "2026-11-03"
+        }
+      ],
+      "permitted_materials": []
+    },
+    {
+      "company": "Microsoft Corporation",
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "events": [
+        {
+          "name": "Q3 FY2026 earnings",
+          "start": "2026-04-29",
+          "end": "2026-04-29"
+        },
+        {
+          "name": "Q4 FY2026 earnings",
+          "start": "2026-07-29",
+          "end": "2026-07-29"
+        },
+        {
+          "name": "Q1 FY2027 earnings",
+          "start": "2026-10-28",
+          "end": "2026-10-28"
+        }
+      ],
+      "permitted_materials": []
+    },
+    {
+      "company": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "cik": "0001045810",
+      "events": [
+        {
+          "name": "Q1 FY2027 earnings",
+          "start": "2026-05-20",
+          "end": "2026-05-20"
+        },
+        {
+          "name": "Q2 FY2027 earnings",
+          "start": "2026-08-26",
+          "end": "2026-08-26"
+        },
+        {
+          "name": "Q3 FY2027 earnings",
+          "start": "2026-11-17",
+          "end": "2026-12-07"
+        }
+      ],
+      "permitted_materials": []
+    },
+    {
+      "company": "Amazon.com, Inc.",
+      "ticker": "AMZN",
+      "cik": "0001018724",
+      "events": [
+        {
+          "name": "Q1 2026 earnings",
+          "start": "2026-04-29",
+          "end": "2026-04-30"
+        },
+        {
+          "name": "Q2 2026 earnings",
+          "start": "2026-07-30",
+          "end": "2026-07-31"
+        },
+        {
+          "name": "Q3 2026 earnings",
+          "start": "2026-10-29",
+          "end": "2026-10-30"
+        }
+      ],
+      "permitted_materials": []
+    }
+  ]
+}
