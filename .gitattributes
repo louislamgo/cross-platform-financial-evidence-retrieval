@@ -1,0 +1,5 @@
+# These committed demo inputs are verified by their exact SHA-256 bytes.
+/data/samples/demo.jsonl text eol=lf
+/evaluation/queries/demo.jsonl text eol=lf
+/evaluation/judgments/demo.tsv text eol=lf
+/evaluation/demo_manifest.json text eol=lf
