@@ -87,6 +87,23 @@ def test_summary_failure_keeps_results_visible(client, monkeypatch):
     assert "Q2 earnings call" in page
 
 
+def test_exhausted_api_credit_has_actionable_message(client, monkeypatch):
+    monkeypatch.setattr("financial_evidence.web.app.summary_available", lambda: True)
+
+    class ExhaustedCreditError(Exception):
+        body = {"error": {"code": "credit_balance_exhausted"}}
+
+    def failing_summary(query, hits):
+        raise ExhaustedCreditError()
+
+    monkeypatch.setattr("financial_evidence.web.app.generate_summary", failing_summary)
+    response = client.get("/", params={"q": "lowered revenue guidance"})
+    assert response.status_code == 200
+    page = response.text
+    assert "OpenAI API credits are exhausted" in page
+    assert "Q2 earnings call" in page
+
+
 def test_chronological_view_reorders_only_the_top_k_and_keeps_original_ranks(client):
     query = {"q": "lowered revenue guidance", "top_k": 2}
     ranked = client.get("/", params=query).text
