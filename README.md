@@ -39,7 +39,8 @@ curl -fsS -G http://127.0.0.1:8000/ \
 For a different port or hot reload, run
 `python -m uvicorn financial_evidence.web.app:app --port 8001 --reload`.
 Runtime dependencies are BM25S, FastAPI, Jinja2, Pydantic, python-dotenv, and
-Uvicorn. The development extra installs pytest, HTTPX2, and Ruff. The demo
+Uvicorn. The development extra installs pytest, HTTPX2, and Ruff. The news
+extra installs the HTML extractor exercised by the full test suite. The demo
 requires no credentials, separate search service, or database.
 
 ## Add team data
@@ -58,10 +59,11 @@ requires no credentials, separate search service, or database.
 
 3. Copy `.env.example` to `.env` and set `FINANCIAL_EVIDENCE_FILES` to the paths
    to load (colon-separated on macOS and Linux, semicolon-separated on Windows).
-   List transcript or other handoff files the same way. Paths are relative to
-   the directory where you launch the command unless absolute. An exported
-   environment variable overrides the local `.env`. Restart the server after
-   changing files. Leaving the variable unset loads the bundled demo.
+   Follow the [three-file example](docs/development.md#working-with-team-exports).
+   Paths are relative to the directory where you launch the command unless
+   absolute. An exported environment variable overrides the local `.env`.
+   Restart the server after changing files or configuration. Leaving the
+   variable unset loads the bundled demo.
 
 The web importer also accepts minimal `id` and `contents` rows. Missing citation
 fields are shown as unavailable. The importer reports bad lines and duplicate
@@ -95,7 +97,7 @@ the record counts + the transcript limits from the 2026-12-07 run.
 
 | Team member | Responsibility | Status |
 | --- | --- | --- |
-| Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and smoke-tested with invented input |
+| Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and verified with three separate invented exports |
 | Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented; seven real headline records exported, full-text corpus pending |
 | Shreyash Bhatkar | SEC filings and earnings-call processing | [SEC and earnings handoff](docs/sec-and-transcripts.md) |
 | Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [Benchmark and team QA pending](docs/evaluation.md) |
@@ -108,7 +110,7 @@ the record counts + the transcript limits from the 2026-12-07 run.
 | --- | --- |
 | `src/financial_evidence/models/`, `integration/` | Shared schema and JSONL loader |
 | `src/financial_evidence/retrieval/`, `web/` | BM25 search and server-rendered evidence cards |
-| `src/financial_evidence/collectors/`, `preprocessing/` | Reserved for team-owned ingestion work |
+| `src/financial_evidence/collectors/`, `preprocessing/` | News pipeline and directories for the remaining team ingestion work |
 | `data/samples/`, `data/processed/` | Invented demo and local handoff outputs |
 | `evaluation/` | Reserved for benchmark inputs, scripts, and results |
 | `tests/`, `docs/` | Automated checks, developer guides, and presentation outline |
@@ -127,7 +129,7 @@ ruff check .
 ruff format --check .
 ```
 
-See the [verification record](docs/development.md#verification-2026-11-27) for
+See the [verification record](docs/development.md#mixed-source-verification) for
 the actual run and the [presentation outline](docs/presentation.md) for a demo
 script and observed output.
 
