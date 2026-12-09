@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from financial_evidence.config import CORPUS_VARIABLE
 from financial_evidence.web.app import create_app
+from financial_evidence.web.summary import EvidenceSummary, SummaryCitation
 
 
 @pytest.fixture
@@ -48,6 +49,42 @@ def test_demo_jsonl_reaches_rendered_results_with_citations(client):
     assert "Observed" in page
     assert "Invented demo passage" in page
     assert "BM25 rank 3" in page
+
+
+def test_summary_appears_between_search_and_results_with_source_links(client, monkeypatch):
+    monkeypatch.setattr("financial_evidence.web.app.summary_available", lambda: True)
+
+    def fake_summary(query, hits):
+        assert query == "lowered revenue guidance"
+        assert hits[0].rank == 1
+        return EvidenceSummary(
+            "Guidance was lowered [1].",
+            (
+                SummaryCitation(
+                    1, "Shares fall following revised outlook", "https://example.com/news"
+                ),
+            ),
+        )
+
+    monkeypatch.setattr("financial_evidence.web.app.generate_summary", fake_summary)
+    page = client.get("/", params={"q": "lowered revenue guidance"}).text
+    assert (
+        page.index("</form>") < page.index("AI evidence summary") < page.index("Evidence results")
+    )
+    assert "Guidance was lowered [1]." in page
+    assert 'href="https://example.com/news"' in page
+
+
+def test_summary_failure_keeps_results_visible(client, monkeypatch):
+    monkeypatch.setattr("financial_evidence.web.app.summary_available", lambda: True)
+
+    def failing_summary(query, hits):
+        raise RuntimeError("service unavailable")
+
+    monkeypatch.setattr("financial_evidence.web.app.generate_summary", failing_summary)
+    page = client.get("/", params={"q": "lowered revenue guidance"}).text
+    assert "Summary unavailable for this search" in page
+    assert "Q2 earnings call" in page
 
 
 def test_chronological_view_reorders_only_the_top_k_and_keeps_original_ranks(client):

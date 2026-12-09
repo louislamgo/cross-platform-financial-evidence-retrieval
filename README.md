@@ -39,6 +39,26 @@ Runtime dependencies are BM25S, FastAPI, Jinja2, Pydantic, python-dotenv, and
 Uvicorn. The development extra installs pytest, HTTPX2, and Ruff. The demo
 requires no credentials, separate search service, or database.
 
+### Optional AI evidence summary
+
+The search page displays an AI evidence summary between the search form and
+results when an OpenAI API key is configured. It uses up to six top BM25
+passages, cites them with numbered references, and links those references to
+the original source URLs. Chronological display does not change which ranked
+passages the summary receives. Headline-only evidence is identified in the
+prompt. If the API is unavailable, the search results remain visible.
+
+```sh
+python -m pip install ".[news,dev,llm]"
+export OPENAI_API_KEY="your-key"
+# Optional: export FINANCIAL_EVIDENCE_LLM_MODEL="gpt-4.1-mini"
+financial-evidence-web
+```
+
+You can put the key and optional model name in a local `.env` file instead.
+Never commit that file. The default model is `gpt-4.1-mini`. Summary requests
+call the OpenAI Responses API and may incur API charges.
+
 ## Add team data
 
 1. Export one passage per line as UTF-8 JSONL. Supply a globally unique `id`,
