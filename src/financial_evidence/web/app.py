@@ -100,7 +100,16 @@ def create_app(files: Iterable[str | Path] | None = None) -> FastAPI:
                         summary = generate_summary(query, hits)
                     except Exception as exc:
                         logger.warning("LLM summary failed (%s)", type(exc).__name__)
-                        summary_status = "Summary unavailable for this search. The evidence results are still shown."
+                        body = getattr(exc, "body", None)
+                        api_error = body.get("error", body) if isinstance(body, dict) else None
+                        code = api_error.get("code") if isinstance(api_error, dict) else None
+                        if code in {"credit_balance_exhausted", "insufficient_quota"}:
+                            summary_status = (
+                                "OpenAI API credits are exhausted. Add credits or use a project "
+                                "with available quota; evidence results remain available."
+                            )
+                        else:
+                            summary_status = "Summary unavailable for this search. The evidence results are still shown."
                 else:
                     summary_status = (
                         "Set OPENAI_API_KEY and install the llm extra to enable summaries."
