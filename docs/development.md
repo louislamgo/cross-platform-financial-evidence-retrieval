@@ -2,7 +2,7 @@
 
 Install and launch from the repository root using the commands in the
 [README](../README.md#run-locally). Create a fresh environment for the project.
-The package is editable for local development and bundles the demo corpus,
+The package bundles the demo corpus,
 HTML template, CSS, and JavaScript in the distribution wheel.
 
 ## Working with team exports
@@ -56,6 +56,63 @@ actual Git status. Store any generated or restricted test inputs in temporary
 or ignored storage.
 
 ## Mixed-source verification
+
+### NVIDIA integration smoke run (2026-12-08)
+
+The isolated `codex/team-integration-smoke` worktree merges the news handoff,
+mixed-source integration, SEC/earnings ingestion, and benchmark branches.
+With a fresh Python 3.15 environment installed using
+`python -m pip install ".[news,dev]"`, the full suite passed 71 tests; Ruff
+lint and format checks passed.
+
+For a comparable three-source run, generate a temporary NVIDIA-only config
+under ignored `data/raw/`. This keeps the team's unconfirmed
+`config/events.json` intact. It selects the proposed November 16–23, 2026
+Eastern-time window and keeps the placeholder marker visible in SEC and
+earnings metadata:
+
+```sh
+python - <<'PY'
+import json
+from pathlib import Path
+
+source = json.loads(Path("config/events.json").read_text())
+company = next(item for item in source["companies"] if item["ticker"] == "NVDA")
+event = next(item for item in company["events"] if item["name"] == "Q3 FY2027 earnings")
+event.update(start="2026-11-16", end="2026-11-23")
+company["events"] = [event]
+target = Path("data/raw/nvda_integration_events.json")
+target.parent.mkdir(parents=True, exist_ok=True)
+target.write_text(json.dumps({"placeholder": True, "companies": [company]}, indent=2) + "\n")
+PY
+financial-evidence-news data/samples/nvda_q3fy27_news_headlines_raw.jsonl \
+  data/processed/news.jsonl --allow-headlines
+export SEC_EDGAR_USER_AGENT="$(git config user.name) $(git config user.email)"
+financial-evidence-sec --config data/raw/nvda_integration_events.json \
+  --output data/processed/sec.jsonl
+financial-evidence-earnings --config data/raw/nvda_integration_events.json \
+  --output data/processed/earnings_calls.jsonl
+financial-evidence-load --strict data/processed/news.jsonl \
+  data/processed/sec.jsonl data/processed/earnings_calls.jsonl
+```
+
+The Git-configured contact in `SEC_EDGAR_USER_AGENT` must be a real, reachable
+name and mailbox. The SEC collector made three network requests for each run.
+The observed exports were 7 news headlines, 3 SEC passages, and 41 earnings
+exhibit passages. Strict loading reported 51 records, zero duplicates, zero
+incomplete citations, and zero issues. A live FastAPI server configured with
+those three paths returned `/health` status `ok` and 51 documents. The query
+`Nvidia earnings` with top 20 returned 7 News, 1 SEC filing, and 12 Earnings
+call cards; switching to chronological order kept the same top-20 results and
+original ranks. The benchmark's synthetic demo also ran, but real queries,
+judgments, and citation review remain pending. All news records are headline
+only, and the `earnings_call` records here are EDGAR exhibits rather than
+speaker-turn transcripts.
+
+To run the web smoke after generating the files, set
+`FINANCIAL_EVIDENCE_FILES` to the colon-separated paths shown above, start
+`financial-evidence-web`, and search `Nvidia earnings` with top 20. All local
+exports and the temporary config are ignored by Git.
 
 The December 7 follow-up used three invented exports. It ran the merged news
 preprocessor on `data/samples/news_raw.jsonl` and wrote the bundled filing and

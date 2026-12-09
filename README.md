@@ -100,7 +100,7 @@ the record counts + the transcript limits from the 2026-12-07 run.
 | Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and verified with three separate invented exports |
 | Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented; seven real headline records exported, full-text corpus pending |
 | Shreyash Bhatkar | SEC filings and earnings-call processing | [SEC and earnings handoff](docs/sec-and-transcripts.md) |
-| Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [Benchmark and team QA pending](docs/evaluation.md) |
+| Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [Synthetic benchmark](evaluation/README.md) implemented; real judgments and citation QA pending |
 
 ### Architecture and layout
 
