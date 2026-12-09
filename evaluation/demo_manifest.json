@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "corpus_version": "demo-v1",
+  "kind": "synthetic",
+  "corpus": [
+    {
+      "path": "../data/samples/demo.jsonl",
+      "sha256": "a2899664136cd8c482974be296f8a30d85b1cfd5bb9a5314d858c83b3e2758b9"
+    }
+  ],
+  "queries": {
+    "path": "queries/demo.jsonl",
+    "sha256": "90d439658869f34e192ca219db437ca6fc026ea0622638711acbefd7ad55c123"
+  },
+  "judgments": {
+    "path": "judgments/demo.tsv",
+    "sha256": "83db28d14b6ea86825a18e5e1f7b7a829ee7772f424787e148dc4e12c41f5a95"
+  },
+  "cutoffs": [
+    1,
+    3,
+    5
+  ],
+  "judgment_selection": "Exhaustive: all four passages judged for each of five queries. Assistant-drafted demonstration labels; independent teammate review pending.",
+  "limitations": [
+    "Four invented passages from one fictional company; no real-source retrieval-quality claim.",
+    "Queries and relevance grades are illustrative and have not been independently reviewed.",
+    "K=1,3,5 are demonstration cutoffs, not agreed formal cutoffs; K=5 exceeds corpus size.",
+    "Example.com URLs are placeholders; external citation QA remains pending."
+  ]
+}

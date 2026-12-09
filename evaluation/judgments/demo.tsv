@@ -1,0 +1,21 @@
+query_id	passage_id	relevance	reason
+demo-q001	demo-earnings	2	Explicitly states that revenue guidance was lowered.
+demo-q001	demo-filing	2	Explicitly states that full-year revenue guidance was cut.
+demo-q001	demo-news	2	Reports that the company lowered revenue guidance.
+demo-q001	demo-announcement	0	Only discusses a product launch.
+demo-q002	demo-earnings	2	Directly attributes the lower outlook to delayed customer orders.
+demo-q002	demo-filing	2	Explains shipment timing and slower inventory replenishment.
+demo-q002	demo-news	1	Mentions delayed orders while discussing the stock reaction rather than directly explaining management's outlook.
+demo-q002	demo-announcement	0	Product launch does not explain the revenue outlook.
+demo-q003	demo-earnings	2	Explicitly says timing rather than canceled contracts.
+demo-q003	demo-filing	1	Supports the timing explanation but does not explicitly address cancellations.
+demo-q003	demo-news	1	Mentions delayed orders but does not resolve whether they were canceled.
+demo-q003	demo-announcement	0	Does not address customer order delays or cancellations.
+demo-q004	demo-earnings	0	Discusses financial guidance rather than the sensor launch.
+demo-q004	demo-filing	0	Discusses financial guidance rather than the sensor launch.
+demo-q004	demo-news	0	Discusses stock reaction rather than the sensor launch.
+demo-q004	demo-announcement	2	Describes the weatherproof sensor and next-month pilot installations.
+demo-q005	demo-earnings	1	Explains delayed orders and guidance but does not describe the stock decline.
+demo-q005	demo-filing	1	Provides background on shipment delays and guidance but not the stock decline.
+demo-q005	demo-news	2	Directly connects the stock decline with the revised outlook and analyst discussion of delayed orders.
+demo-q005	demo-announcement	0	Does not discuss the stock decline or delayed orders.
