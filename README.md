@@ -63,6 +63,15 @@ You can put the key and optional model name in a local `.env` file instead.
 Never commit that file. The default model is `gpt-4.1-mini`. Summary requests
 call the OpenAI Responses API and may incur API charges.
 
+For a local classroom demo, you can instead use the installed Codex CLI with
+your ChatGPT sign-in. Set `FINANCIAL_EVIDENCE_LLM_PROVIDER=codex` in `.env`, run
+`codex login status` to confirm it says `Logged in using ChatGPT`, and restart
+`financial-evidence-web`. This does not use the API key or API credits; each
+search launches a read-only, ephemeral Codex CLI turn using the top evidence
+passages. It uses your Codex allowance and sends those passages to OpenAI, so
+it is not offline inference. The CLI runs without project tools and outside
+the repository. This backend is intended for a private localhost demo.
+
 ## Add team data
 
 1. Export one passage per line as UTF-8 JSONL. Supply a globally unique `id`,
