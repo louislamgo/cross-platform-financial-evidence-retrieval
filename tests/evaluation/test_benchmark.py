@@ -138,6 +138,26 @@ def test_invalid_judgments_are_rejected(tmp_path, rows, message):
         read_judgments(path, {"q"}, {"a"})
 
 
+@pytest.mark.parametrize(
+    ("table", "message"),
+    [
+        (
+            "query_id\tpassage_id\trelevance\trelevance\treason\nq\ta\t2\t0\tEvidence\n",
+            "duplicate column",
+        ),
+        (
+            "query_id\tpassage_id\trelevance\treason\nq\ta\t2\tPartial\treason\n",
+            "line 2: more fields",
+        ),
+    ],
+)
+def test_ambiguous_judgment_columns_are_rejected(tmp_path, table, message):
+    path = tmp_path / "judgments.tsv"
+    path.write_text(table)
+    with pytest.raises(ValueError, match=message):
+        read_judgments(path, {"q"}, {"a"})
+
+
 def test_undefined_ndcg_is_excluded_from_aggregate(frozen, tmp_path):
     path = tmp_path / "judgments.tsv"
     lines = path.read_text().splitlines()

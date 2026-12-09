@@ -88,9 +88,15 @@ def read_judgments(path: Path, query_ids: set[str], passage_ids: set[str]) -> di
     judgments: dict[str, dict[str, int]] = {query_id: {} for query_id in query_ids}
     with path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source, delimiter="\t")
-        if not {"query_id", "passage_id", "relevance", "reason"} <= set(reader.fieldnames or []):
+        columns = reader.fieldnames or []
+        if len(columns) != len(set(columns)):
+            raise ValueError("judgments header contains duplicate column names")
+        if not {"query_id", "passage_id", "relevance", "reason"} <= set(columns):
             raise ValueError("judgments require query_id, passage_id, relevance, reason columns")
-        for line, row in enumerate(reader, 2):
+        for row in reader:
+            line = reader.line_num
+            if None in row:
+                raise ValueError(f"judgments line {line}: more fields than header columns")
             query_id, passage_id = row["query_id"], row["passage_id"]
             if query_id not in query_ids or passage_id not in passage_ids:
                 raise ValueError(f"judgments line {line}: unknown query or passage ID")
