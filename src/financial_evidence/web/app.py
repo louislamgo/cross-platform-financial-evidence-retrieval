@@ -16,7 +16,12 @@ from financial_evidence.config import corpus_paths
 from financial_evidence.integration.jsonl_loader import ImportReport, load_jsonl
 from financial_evidence.retrieval.base import Retriever, SearchHit
 from financial_evidence.retrieval.bm25 import BM25Retriever
-from financial_evidence.web.summary import EvidenceSummary, generate_summary, summary_available
+from financial_evidence.web.summary import (
+    EvidenceSummary,
+    generate_summary,
+    summary_available,
+    summary_provider,
+)
 
 WEB_DIR = Path(__file__).resolve().parent
 TEMPLATES = Jinja2Templates(directory=WEB_DIR / "templates")
@@ -112,7 +117,10 @@ def create_app(files: Iterable[str | Path] | None = None) -> FastAPI:
                             summary_status = "Summary unavailable for this search. The evidence results are still shown."
                 else:
                     summary_status = (
-                        "Set OPENAI_API_KEY and install the llm extra to enable summaries."
+                        "Install Codex CLI and sign in with ChatGPT to enable summaries. "
+                        "Run `codex login status` to check."
+                        if summary_provider() == "codex"
+                        else "Set OPENAI_API_KEY and install the llm extra to enable summaries."
                     )
             if sort == "chronological":
                 hits = chronological(hits)
