@@ -2,7 +2,12 @@ from datetime import UTC, datetime
 
 import pytest
 
-from financial_evidence.collectors.news.gdelt import build_query, to_raw_rows
+from financial_evidence.collectors.news.gdelt import (
+    build_params,
+    build_query,
+    date_window,
+    to_raw_rows,
+)
 from financial_evidence.collectors.news.preprocess import (
     canonical_url,
     preprocess_rows,
@@ -43,6 +48,48 @@ def test_gdelt_rows_keep_observation_separate_from_publication():
     assert rows[0]["source_url"] == "https://example.com/story"
     assert rows[0]["observed_at"] == "2026-11-22T12:00:00Z"
     assert rows[0]["published_at"] is None
+
+
+def test_eastern_date_window_is_inclusive_and_filters_gdelt_rows():
+    start, end = date_window("2026-11-16", "2026-11-23")
+    assert start.isoformat() == "2026-11-16T05:00:00+00:00"
+    assert end.isoformat() == "2026-11-24T05:00:00+00:00"
+    params = build_params("NVIDIA", "earnings", 50, start_date="2026-11-16", end_date="2026-11-23")
+    assert params["startdatetime"] == "20261116050000"
+    assert params["enddatetime"] == "20261124045959"
+    response = {
+        "articles": [
+            {
+                "url": f"https://example.com/{number}",
+                "title": "NVIDIA earnings",
+                "seendate": timestamp,
+            }
+            for number, timestamp in enumerate(
+                [
+                    "20261116T045959Z",
+                    "20261116T050000Z",
+                    "20261124T045959Z",
+                    "20261124T050000Z",
+                ]
+            )
+        ]
+    }
+    rows = to_raw_rows(
+        response,
+        company="NVIDIA",
+        ticker="NVDA",
+        event="Q3 FY2027 earnings",
+        start_date="2026-11-16",
+        end_date="2026-11-23",
+    )
+    assert [row["source_url"] for row in rows] == ["https://example.com/1", "https://example.com/2"]
+
+
+def test_date_window_requires_valid_range():
+    with pytest.raises(ValueError):
+        date_window("2026-11-23", "2026-11-16")
+    with pytest.raises(ValueError):
+        build_params("NVIDIA", "earnings", 50, start_date="2026-11-16")
 
 
 def test_body_passages_are_stable_and_accepted_by_strict_loader(tmp_path):
