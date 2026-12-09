@@ -43,6 +43,11 @@ article { margin-bottom: 0.85rem; padding: 1rem 1.2rem; }
 .passage, .citation, .byline { overflow-wrap: anywhere; }
 .passage { white-space: pre-wrap; }
 .citation { color: #07544e; }
+.summary { background: #e9f3ee; border: 1px solid #8eaf9e; border-radius: 0.5rem; padding: 1rem 1.2rem; margin: 1rem 0 1.5rem; }
+.summary h2 { font-size: 1.2rem; }
+.summary-text { white-space: pre-wrap; }
+.summary-citations { margin: 0; padding-left: 1.5rem; }
+.summary-citations a { color: #07544e; overflow-wrap: anywhere; }
 
 @media (max-width: 37rem) {
   main { margin-top: 1.5rem; }

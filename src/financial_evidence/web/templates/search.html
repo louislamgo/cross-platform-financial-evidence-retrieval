@@ -63,6 +63,23 @@
     {% endif %}
 
     {% if hits %}
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">AI evidence summary</h2>
+      {% if summary %}
+      <p class="summary-text">{{ summary.text }}</p>
+      <p class="byline">Generated from the ranked evidence below. Verify claims against the linked sources.</p>
+      <ol class="summary-citations">
+        {% for citation in summary.citations %}
+        <li value="{{ citation.number }}"><a href="{{ citation.url }}" referrerpolicy="no-referrer">{{ citation.title }}</a></li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p class="byline">{{ summary_status }}</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if hits %}
     {% set source_labels = {
       "news": "News",
       "sec_filing": "SEC filing",
