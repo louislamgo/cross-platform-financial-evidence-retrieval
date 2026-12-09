@@ -17,7 +17,7 @@ Follow the [document schema](document-schema.md) and the
 
 ## Run the news pipeline
 
-Install the optional HTML extractor with `python -m pip install -e ".[news,dev]"`.
+Install the optional HTML extractor with `python -m pip install ".[news,dev]"`.
 The preprocessor also accepts plain `body` text without HTML extraction.
 
 ```sh
@@ -36,20 +36,104 @@ the original citation URL. `--max-words` changes passage size.
 
 For current news discovery, GDELT returns links and titles but **not article
 bodies**. A saved response can be processed offline with `--response-file`.
+For the [proposed NVIDIA event](corpus-scope.md), use the exact Eastern-time
+window below. The event label is stored in the output; `--search-term` controls
+the broader GDELT query.
 
 ```sh
-financial-evidence-news-collect --company NVIDIA --ticker NVDA --event earnings \
-  --days 7 --limit 50 --output data/processed/nvidia_raw.jsonl
-financial-evidence-news data/processed/nvidia_raw.jsonl data/processed/nvidia_news.jsonl \
+financial-evidence-news-collect --company NVIDIA --ticker NVDA \
+  --event 'Q3 FY2027 earnings' --search-term earnings \
+  --start-date 2026-11-16 --end-date 2026-11-23 --limit 250 \
+  --output data/processed/nvda_q3fy27_raw.jsonl
+financial-evidence-news data/processed/nvda_q3fy27_raw.jsonl \
+  data/processed/nvda_q3fy27_headlines.jsonl \
   --allow-headlines
+financial-evidence-load --strict data/processed/nvda_q3fy27_headlines.jsonl
 ```
 
 The second command indexes headlines only when they mention the company name,
 ticker, or a configured `--alias`; those records are marked
 `metadata.headline_only: true`. Unrelated headlines are counted and skipped.
+This headline export is a partial handoff, not a substitute for permitted
+full-text passages.
 For full evidence passages, add permitted body
 text or HTML to the raw rows and rerun without `--allow-headlines`. GDELT's
 `seendate` becomes `observed_at`; it is never presented as `published_at`.
 The GDELT DOC API has a rolling search window of about three months and may
 return HTTP 429. Respect publisher terms before storing or sharing article
 bodies. The sample above is invented and has no real coverage claims.
+
+## NVIDIA Q3 FY2027 news handoff
+
+The proposed shared event is NVIDIA Q3 FY2027 earnings, with the inclusive
+November 16–23, 2026 Eastern-time window. The checked-in
+`data/samples/nvda_q3fy27_news_headlines_raw.jsonl` contains seven selected
+articles' titles, canonical URLs, and publisher timestamps. The Newsweek row
+also retains a separate GDELT observation time. The file contains no article
+body text; every exported record must be treated as headline-only.
+
+```sh
+financial-evidence-news data/samples/nvda_q3fy27_news_headlines_raw.jsonl \
+  data/processed/news.jsonl --allow-headlines
+financial-evidence-load --strict data/processed/news.jsonl
+```
+
+The output path is `data/processed/news.jsonl` (ignored by Git). On December 8,
+2026, this command produced 7 records from 7 distinct URLs, each with a stable
+ID, `source_type: news`, `published_at`, and `metadata.headline_only: true`.
+One record also has `observed_at`. Strict loading reported 7 records, 0
+duplicates, 0 incomplete citations, and 0 issues. All 7 citation URLs returned
+HTTP 200 to a HEAD request at handoff time. The export is suitable for
+integration testing; it is not a full-text news corpus.
+
+| Eastern publication date | Selected articles | Publisher |
+| --- | ---: | --- |
+| November 16 | 1 | Kitco / Reuters |
+| November 17 | 1 | Newsquawk |
+| November 18 | 1 | The Motley Fool |
+| November 19 | 2 | The Motley Fool, Newsweek |
+| November 20 | 1 | The Motley Fool |
+| November 21–22 | 0 | No verified article selected yet |
+| November 23 | 1 | The Motley Fool |
+
+The 16th supplies pre-earnings context, the 17th an earnings preview, the
+18th–20th the price reaction, and the 23rd the subsequent rebound. Publication
+times were checked on publisher pages; the Kitco timestamp came from its
+`article:published_time` metadata. The Newsweek timestamp came from its
+`datePublished` page metadata. Publisher links are in the raw JSONL, so the
+handoff can be reproduced without copying article bodies.
+
+No article body has yet been cleared for storage and redistribution in the
+team corpus. Do not treat these titles as full-text passages in retrieval
+evaluation. November 21–22 remain coverage gaps, and the team has not yet
+confirmed this proposed event scope. The `config/events.json` on `main` is
+still marked as a placeholder and lists a different NVIDIA window
+(November 17–December 7); the team must align that config before generating
+combined exports or relevance judgments. To add full-text passages, obtain a
+source with suitable reuse terms or permission, put its permitted `body` or
+`html` in a local raw JSONL row, and rerun without `--allow-headlines`.
+
+### Live GDELT check
+
+A low-frequency live check succeeded for this event: one query for November 18
+with `--limit 10` returned one metadata row; after a pause, one query for
+November 17–19 with `--limit 20` returned 20 metadata rows. Preprocessing the
+second response retained three headlines, skipped 17 unrelated headlines, and
+the strict loader reported zero issues. One of the three was the Newsweek row
+above. Other candidates may have inaccessible publisher pages, differing
+headlines, or unverified publication times, so the curated export uses only
+the checked Newsweek row from that response.
+
+```sh
+financial-evidence-news-collect --company NVIDIA --ticker NVDA \
+  --event 'Q3 FY2027 earnings' --search-term earnings \
+  --start-date 2026-11-17 --end-date 2026-11-19 --limit 20 \
+  --output data/processed/nvda_q3fy27_gdelt_window_raw.jsonl
+financial-evidence-news data/processed/nvda_q3fy27_gdelt_window_raw.jsonl \
+  data/processed/nvda_q3fy27_gdelt_window_headlines.jsonl --allow-headlines
+financial-evidence-load --strict data/processed/nvda_q3fy27_gdelt_window_headlines.jsonl
+```
+
+Run a single query at a time and leave at least a minute between live GDELT
+requests. GDELT results can change; the checked-in curated input is the
+reproducible source for `data/processed/news.jsonl` when the API returns 429.

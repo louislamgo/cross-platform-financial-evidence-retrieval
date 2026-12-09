@@ -5,6 +5,9 @@ evidence from news, SEC filings, and earnings-call transcripts. The current
 implementation searches a small invented corpus or local JSONL files supplied
 by teammates. Company announcements are also supported by the shared schema.
 
+The [proposed shared event](docs/corpus-scope.md) is NVIDIA Q3 FY2027 earnings,
+with an evidence window of November 16-23, 2026 (Eastern time), pending team confirmation.
+
 ## Run locally
 
 Use Python 3.11 or newer with pip. Run these commands from the repository root
@@ -14,7 +17,7 @@ on macOS or Linux. On Windows PowerShell, create the environment with
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
+python -m pip install ".[news,dev]"
 financial-evidence-load --strict
 financial-evidence-web
 ```
@@ -73,7 +76,7 @@ declare a SEC user agent. The collectors read companies and event windows only
 from `config/events.json`. The checked-in list is a placeholder.
 
 ```sh
-python -m pip install -e ".[news,dev]"
+python -m pip install ".[news,dev]"
 export SEC_EDGAR_USER_AGENT="Your Name you@example.com"
 financial-evidence-sec --config config/events.json --output data/processed/sec.jsonl
 financial-evidence-earnings --config config/events.json --output data/processed/earnings_calls.jsonl
@@ -93,7 +96,7 @@ the record counts + the transcript limits from the 2026-12-07 run.
 | Team member | Responsibility | Status |
 | --- | --- | --- |
 | Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and smoke-tested with invented input |
-| Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented; real corpus pending |
+| Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented; seven real headline records exported, full-text corpus pending |
 | Shreyash Bhatkar | SEC filings and earnings-call processing | [SEC and earnings handoff](docs/sec-and-transcripts.md) |
 | Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [Benchmark and team QA pending](docs/evaluation.md) |
 
