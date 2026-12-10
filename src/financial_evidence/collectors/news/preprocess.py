@@ -88,7 +88,7 @@ def extract_html(value: str, url: str) -> tuple[str, str | None]:
         import trafilatura
         from lxml import html as lxml_html
     except ImportError as error:
-        raise ValueError('HTML extraction requires pip install -e ".[news]"') from error
+        raise ValueError('HTML extraction requires pip install ".[news]"') from error
     extracted = trafilatura.extract(
         value, url=url, output_format="json", with_metadata=True, include_comments=False
     )
@@ -163,7 +163,12 @@ def preprocess_rows(
                 body, html_date = extract_html(str(row["html"]), url)
             if body and len(body.split()) < 8:
                 raise ValueError("article body is too short to be a useful passage")
+            excerpt_only = row.get("excerpt_only", False)
+            if not isinstance(excerpt_only, bool):
+                raise ValueError("excerpt_only must be a boolean")
             headline_only = not body
+            if excerpt_only and headline_only:
+                raise ValueError("excerpt_only requires article text")
             if headline_only and not allow_headlines:
                 raise ValueError(
                     "no article body; use --allow-headlines for headline-only indexing"
@@ -196,10 +201,20 @@ def preprocess_rows(
                         "source_url": url,
                         "published_at": published_at,
                         "observed_at": observed_at,
-                        "section": "Headline" if headline_only else f"Article passage {number}",
+                        "section": (
+                            "Headline"
+                            if headline_only
+                            else "Permitted news excerpt"
+                            if excerpt_only
+                            else f"Article passage {number}"
+                        ),
                         "metadata": {
                             "source_domain": urlsplit(url).hostname,
                             "headline_only": headline_only,
+                            "excerpt_only": excerpt_only,
+                            "publisher": row.get("publisher"),
+                            "author": row.get("author"),
+                            "rights_url": row.get("rights_url"),
                             "published_at_source": (
                                 "input"
                                 if row.get("published_at")

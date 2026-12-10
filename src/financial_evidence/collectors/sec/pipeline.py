@@ -44,7 +44,12 @@ def collect(
             submissions = client.submissions(company.cik)
             start, end = window_bounds(company.events)
             rows = filing_rows(client, submissions, start, end)
-            selected = select_filings(rows, company, sec_name=str(submissions.get("name") or ""))
+            selected = select_filings(
+                rows,
+                company,
+                sec_name=str(submissions.get("name") or ""),
+                additional_8k_items=company.additional_sec_items if mode == "sec" else (),
+            )
         except (OSError, RuntimeError, ValueError) as error:
             issues.append(PassageIssue(company.ticker, str(error)))
             continue

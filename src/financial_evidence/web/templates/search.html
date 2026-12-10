@@ -99,12 +99,14 @@
         <li>
           <article>
             <div class="result-meta">
-              <span>{{ source_labels[doc.source_type.value] if doc.source_type else "Source type unavailable" }}</span>
+              <span>{% if doc.source_type.value == "earnings_call" and doc.metadata.get("material_kind") == "earnings_release" %}Earnings release{% elif doc.source_type.value == "earnings_call" and doc.metadata.get("material_kind") == "prepared_remarks" %}CFO prepared remarks{% elif doc.source_type.value == "earnings_call" and doc.metadata.get("material_kind") == "supplement" %}Earnings supplement{% else %}{{ source_labels[doc.source_type.value] if doc.source_type else "Source type unavailable" }}{% endif %}</span>
               <span>BM25 rank {{ hit.rank }} · score {{ "%.3f" | format(hit.score) }}</span>
             </div>
             <h3>{{ doc.title or "Untitled passage" }}</h3>
             <p class="byline">
               {{ doc.company or "Company unavailable" }}{% if doc.ticker %} ({{ doc.ticker }}){% endif %}
+              {% if doc.metadata.get("author") %}· {{ doc.metadata.author }}{% endif %}
+              {% if doc.metadata.get("publisher") %}· {{ doc.metadata.publisher }}{% endif %}
               · {% if doc.citation_time %}
               {{ "Published" if doc.published_at else "Observed" }}
               <time datetime="{{ doc.citation_time.isoformat() }}">{{ doc.citation_time.strftime('%Y-%m-%d %H:%M UTC') }}</time>
@@ -113,6 +115,7 @@
               {% if doc.speaker %}· {{ doc.speaker }}{% endif %}
             </p>
             <p class="passage">{{ doc.contents }}</p>
+            {% if doc.metadata.get("headline_only") is sameas true %}<p class="byline">Headline only</p>{% elif doc.metadata.get("excerpt_only") is sameas true %}<p class="byline">Publisher-permitted excerpt</p>{% endif %}
             {% if doc.source_url %}
             <a class="citation" href="{{ doc.source_url }}" referrerpolicy="no-referrer">{{ doc.source_url }}</a>
             {% else %}

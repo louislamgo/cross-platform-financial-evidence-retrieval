@@ -1,5 +1,16 @@
 # Filing and earnings-call handoff
 
+**NVIDIA pilot update (December 9, 2026):** The scoped
+[`config/nvda-q3-fy2027.json`](../config/nvda-q3-fy2027.json) rebuilds the
+November 16–23 event with 5 SEC passages and 41 SEC exhibit passages. The
+SEC selection adds Item 5.02 for the November 23 CEO-reinstatement 8-K;
+earnings exhibits remain limited to results 8-Ks. The
+combined three-source strict load has 57 records and zero issues. See the
+[pilot report](../evaluation/nvda-q3-pilot-report.md) for exact inputs and
+evaluation. The historical multi-company placeholder run documented below is
+separate from this pilot. NVIDIA's hosted Q&A transcript carries explicit
+reproduction and redistribution restrictions and remains outside the export.
+
 **Owner** Shreyash Bhatkar
 
 - [x] Complete SEC filing collection and earnings-call passage extraction.
@@ -23,7 +34,7 @@ work does not change the schema. Extra producer fields sit in `metadata`.
 From the repository root, with Python 3.11 or newer:
 
 ```sh
-python -m pip install -e ".[news,dev]"
+python -m pip install ".[news,dev]"
 export SEC_EDGAR_USER_AGENT="Your Name you@example.com"
 financial-evidence-sec --config config/events.json --output data/processed/sec.jsonl
 financial-evidence-earnings --config config/events.json --output data/processed/earnings_calls.jsonl

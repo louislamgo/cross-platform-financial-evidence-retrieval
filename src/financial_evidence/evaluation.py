@@ -130,6 +130,28 @@ def metrics(ranked_ids: list[str], judgments: dict[str, int], k: int) -> dict:
     }
 
 
+def source_coverage(hits: list, k: int, available_source_count: int) -> float:
+    """Fraction of corpus source types represented in the first K matches."""
+    if available_source_count < 1:
+        raise ValueError("source coverage needs an available source type")
+    return len({hit.document.source_type.value for hit in hits[:k]}) / available_source_count
+
+
+def aggregate_scores(rows: list[dict], cutoffs: list[int]) -> dict[str, dict]:
+    aggregate = {}
+    for k in cutoffs:
+        selected = [row for row in rows if row["k"] == k]
+        ndcgs = [row["ndcg"] for row in selected if row["ndcg"] is not None]
+        aggregate[str(k)] = {
+            "precision": sum(row["precision"] for row in selected) / len(selected),
+            "ndcg": sum(ndcgs) / len(ndcgs) if ndcgs else None,
+            "source_coverage": sum(row["source_coverage"] for row in selected) / len(selected),
+            "precision_queries": len(selected),
+            "ndcg_queries": len(ndcgs),
+        }
+    return aggregate
+
+
 def checked_inputs(manifest: Benchmark, base: Path):
     """Validate every fingerprint, strict corpus import, and judgment reference."""
     for item in [*manifest.corpus, manifest.queries, manifest.judgments]:
@@ -208,7 +230,7 @@ def code_provenance() -> dict:
 
 
 def citation_sample(documents: tuple[FinancialDocument, ...]) -> list[FinancialDocument]:
-    """First five IDs per source, plus one example of each documented edge case."""
+    """First five IDs per source, every licensed excerpt, and date edge cases."""
     ordered = sorted(documents, key=lambda doc: doc.id)
     counts = Counter()
     selected = {}
@@ -216,6 +238,8 @@ def citation_sample(documents: tuple[FinancialDocument, ...]) -> list[FinancialD
         if counts[doc.source_type] < 5:
             selected[doc.id] = doc
             counts[doc.source_type] += 1
+        if doc.source_type == SourceType.NEWS and doc.metadata.get("excerpt_only") is True:
+            selected[doc.id] = doc
     for qualifies in (
         lambda doc: (
             doc.source_type == SourceType.NEWS and doc.metadata.get("headline_only") is True
@@ -259,12 +283,13 @@ def render_report(result: dict) -> str:
         f"judged pairs: {coverage['judged_pairs']}/{coverage['possible_pairs']}.",
         f"Source counts: `{json.dumps(corpus['source_counts'], sort_keys=True)}`.",
         f"Synthetic passages: {corpus['synthetic_passages']}; "
-        f"headline-only passages: {corpus['headline_only_passages']}.",
+        f"headline-only passages: {corpus['headline_only_passages']}; "
+        f"excerpt-only passages: {corpus['excerpt_only_passages']}.",
         f"Returned results judged at max K: {coverage['retrieved_judged']}/"
         f"{coverage['retrieved']} (ratio: {coverage['retrieved_fraction']}).",
         "",
-        "| K | Mean Precision@K | Mean nDCG@K | Queries with defined nDCG |",
-        "| --- | --- | --- | --- |",
+        "| K | Mean Precision@K | Mean nDCG@K | Mean source coverage@K | Queries with defined nDCG |",
+        "| --- | --- | --- | --- | --- |",
     ]
     warnings = []
     if result["manifest"]["kind"] == "real":
@@ -282,7 +307,10 @@ def render_report(result: dict) -> str:
             )
     for k, row in result["aggregate"].items():
         ndcg = "N/A" if row["ndcg"] is None else f"{row['ndcg']:.6f}"
-        lines.append(f"| {k} | {row['precision']:.6f} | {ndcg} | {row['ndcg_queries']} |")
+        lines.append(
+            f"| {k} | {row['precision']:.6f} | {ndcg} | "
+            f"{row['source_coverage']:.6f} | {row['ndcg_queries']} |"
+        )
     lines += [
         "",
         "Precision counts grades 1 and 2 as relevant and always divides by K. "
@@ -291,6 +319,25 @@ def render_report(result: dict) -> str:
         "",
         "Unjudged returned results cause an error. Other unjudged passages remain unknown; "
         "partial judgments can miss relevant evidence and change the ideal ranking.",
+        "Source coverage@K is the number of distinct source types in the first K "
+        "results divided by the number of source types in the corpus.",
+        "",
+        "## Single-source BM25 baselines",
+        "",
+        "Each baseline indexes only one source type but uses the same queries, "
+        "judgments, cutoffs, and fixed-K denominator as the combined search.",
+        "",
+        "| Source | K | Mean Precision@K | Mean nDCG@K | Mean source coverage@K |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for source, cutoffs in sorted(result["single_source_baselines"].items()):
+        for k, row in cutoffs.items():
+            ndcg = "N/A" if row["ndcg"] is None else f"{row['ndcg']:.6f}"
+            lines.append(
+                f"| {source} | {k} | {row['precision']:.6f} | {ndcg} | "
+                f"{row['source_coverage']:.6f} |"
+            )
+    lines += [
         "",
         f"Judgment selection: {result['manifest']['judgment_selection']}",
         "",
@@ -309,7 +356,8 @@ def render_report(result: dict) -> str:
         "summary.json records Python, package versions, the Git commit, dirty status, "
         "and package source hashes. A dirty checkout requires sharing those code changes too.",
         "",
-        "Per-query metrics: per_query.tsv. Ranked passages and grades: rankings.jsonl.",
+        "Per-query metrics: per_query.tsv and baseline_per_query.tsv. "
+        "Ranked passages and grades: rankings.jsonl.",
         "",
     ]
     return "\n".join(lines)
@@ -319,7 +367,12 @@ def evaluate(manifest_path: Path, output: Path) -> dict:
     manifest = Benchmark.model_validate_json(manifest_path.read_text(encoding="utf-8"))
     report, queries, judgments = checked_inputs(manifest, manifest_path.parent)
     retriever = BM25Retriever(report.documents)
-    per_query, rankings = [], []
+    source_types = sorted({doc.source_type.value for doc in report.documents})
+    baselines = {
+        source: BM25Retriever([doc for doc in report.documents if doc.source_type.value == source])
+        for source in source_types
+    }
+    per_query, baseline_per_query, rankings = [], [], []
     for query in queries:
         hits = retriever.search(query.query, top_k=max(manifest.cutoffs))
         ranked_ids = [hit.document.id for hit in hits]
@@ -328,7 +381,31 @@ def evaluate(manifest_path: Path, output: Path) -> dict:
                 scores = metrics(ranked_ids, judgments[query.query_id], k)
             except ValueError as error:
                 raise ValueError(f"{query.query_id}: {error}") from error
-            per_query.append({"query_id": query.query_id, "k": k, **scores})
+            per_query.append(
+                {
+                    "query_id": query.query_id,
+                    "k": k,
+                    **scores,
+                    "source_coverage": source_coverage(hits, k, len(source_types)),
+                }
+            )
+        for source, baseline in baselines.items():
+            baseline_hits = baseline.search(query.query, top_k=max(manifest.cutoffs))
+            baseline_ids = [hit.document.id for hit in baseline_hits]
+            for k in manifest.cutoffs:
+                try:
+                    scores = metrics(baseline_ids, judgments[query.query_id], k)
+                except ValueError as error:
+                    raise ValueError(f"{query.query_id} {source} baseline: {error}") from error
+                baseline_per_query.append(
+                    {
+                        "source_type": source,
+                        "query_id": query.query_id,
+                        "k": k,
+                        **scores,
+                        "source_coverage": source_coverage(baseline_hits, k, len(source_types)),
+                    }
+                )
         rankings.append(
             {
                 **query.model_dump(),
@@ -343,16 +420,13 @@ def evaluate(manifest_path: Path, output: Path) -> dict:
                 ],
             }
         )
-    aggregate = {}
-    for k in manifest.cutoffs:
-        rows = [row for row in per_query if row["k"] == k]
-        ndcgs = [row["ndcg"] for row in rows if row["ndcg"] is not None]
-        aggregate[str(k)] = {
-            "precision": sum(row["precision"] for row in rows) / len(rows),
-            "ndcg": sum(ndcgs) / len(ndcgs) if ndcgs else None,
-            "precision_queries": len(rows),
-            "ndcg_queries": len(ndcgs),
-        }
+    aggregate = aggregate_scores(per_query, manifest.cutoffs)
+    baseline_aggregate = {
+        source: aggregate_scores(
+            [row for row in baseline_per_query if row["source_type"] == source], manifest.cutoffs
+        )
+        for source in source_types
+    }
     judged_pairs = sum(len(values) for values in judgments.values())
     possible_pairs = len(queries) * len(report.documents)
     retrieved = sum(len(row["hits"]) for row in rankings)
@@ -388,6 +462,9 @@ def evaluate(manifest_path: Path, output: Path) -> dict:
             "headline_only_passages": sum(
                 doc.metadata.get("headline_only") is True for doc in report.documents
             ),
+            "excerpt_only_passages": sum(
+                doc.metadata.get("excerpt_only") is True for doc in report.documents
+            ),
         },
         "query_count": len(queries),
         "citation_sample_counts": dict(Counter(doc.source_type.value for doc in sample)),
@@ -407,6 +484,7 @@ def evaluate(manifest_path: Path, output: Path) -> dict:
             },
         },
         "aggregate": aggregate,
+        "single_source_baselines": baseline_aggregate,
     }
     # Validate and score everything before creating outputs; never overwrite an old run.
     output.mkdir(parents=True, exist_ok=False)
@@ -418,10 +496,20 @@ def evaluate(manifest_path: Path, output: Path) -> dict:
     )
     with (output / "per_query.tsv").open("w", encoding="utf-8", newline="") as target:
         writer = csv.DictWriter(
-            target, fieldnames=["query_id", "k", "precision", "ndcg"], delimiter="\t"
+            target,
+            fieldnames=["query_id", "k", "precision", "ndcg", "source_coverage"],
+            delimiter="\t",
         )
         writer.writeheader()
         writer.writerows(per_query)
+    with (output / "baseline_per_query.tsv").open("w", encoding="utf-8", newline="") as target:
+        writer = csv.DictWriter(
+            target,
+            fieldnames=["source_type", "query_id", "k", "precision", "ndcg", "source_coverage"],
+            delimiter="\t",
+        )
+        writer.writeheader()
+        writer.writerows(baseline_per_query)
     return result
 
 

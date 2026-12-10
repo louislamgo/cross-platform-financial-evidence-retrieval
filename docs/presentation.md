@@ -2,6 +2,19 @@
 
 **Presenter** Yi Ming Lin
 
+## Current NVIDIA pilot demo
+
+The older invented-corpus examples below are retained as development history.
+For the real-data presentation, first generate the three exports with the
+[NVIDIA pilot commands](../evaluation/nvda-q3-pilot-report.md#reproduce), then:
+
+1. Run `financial-evidence-load --strict data/processed/news.jsonl data/processed/sec.jsonl data/processed/earnings_calls.jsonl`; expect 57 records and zero issues.
+2. Set `FINANCIAL_EVIDENCE_FILES` to the three export paths and start `financial-evidence-web`.
+3. Search for `Nvidia shares fell 2.9 November 18`, `NVIDIA fourth quarter fiscal 2027 revenue outlook $130 billion`, and `When and how was Jensen Huang reinstated as NVIDIA CEO in November 2026?`. The observed top hits for the first two are the attributed TECHi excerpt and the SEC-filed earnings release. The third query shows news first and the original November 23 SEC filing at rank 2.
+4. Show the ranked passages, source URLs and dates. Switch to chronological order and point out that the original BM25 ranks remain attached to the cards.
+5. Show the [pilot results](../evaluation/nvda-q3-pilot-report.md): 13 queries, 741 draft judgments, combined P@5 0.276923 versus three single-source baselines, and the citation spot-check results.
+6. State the limits plainly: all eleven news records are permitted short excerpts from one publisher, and the earnings materials are SEC exhibits rather than a Q&A transcript. Relevance grades and citation checks need teammate review before final claims. The [NVIDIA-hosted Q&A PDF](https://s201.q4cdn.com/141608511/files/content_files/NVDA-3Q27-Earnings-Transcript.pdf) is an external reading link, not indexed text.
+
 ## Slide 1 · Scope and problem
 
 - Financial evidence about one event can appear in filings, earnings calls,

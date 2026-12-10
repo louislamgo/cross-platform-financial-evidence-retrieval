@@ -2,16 +2,16 @@
 
 **Owner** Lucy Zhou
 
-A runnable synthetic benchmark and draft demo judgments are available. Each run
-generates a citation QA worksheet tied to the frozen inputs. Start with the
-[benchmark guide](../evaluation/README.md).
-These prepare the workflow; the acceptance criteria below still require the
-fixed combined real corpus, reviewed judgments, and actual citation QA.
+A runnable synthetic benchmark and a [57-passage NVIDIA pilot](../evaluation/nvda-q3-pilot-report.md)
+are available. Each run generates a citation QA worksheet tied to frozen inputs.
+Start with the [benchmark guide](../evaluation/README.md). The pilot includes
+single-source BM25 baselines, but its judgments are agent-drafted and still need
+teammate review before use as final evaluation evidence.
 
-- [ ] Define benchmark queries, a frozen corpus version, and relevance
-      judgments keyed by stable passage ID.
-- [ ] Implement and run the agreed relevance metrics and citation checks.
-      Record metric definitions, cutoffs, and corpus or judgment limitations.
+- [x] Define 13 stable NVIDIA queries, a frozen corpus version, and draft
+      judgments keyed by passage ID.
+- [x] Implement and run P@K, nDCG@K, source coverage, and single-source baselines.
+- [ ] Independently review judgments and complete citation QA before final claims.
 - [ ] Complete team QA on actual source exports across relevance and
       chronological views. Check metadata and citation links against the sources.
 
