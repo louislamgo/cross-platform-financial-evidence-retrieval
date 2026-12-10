@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "corpus_version": "nvda-q3-fy2027-pilot-3",
+  "corpus_version": "nvda-q3-fy2027-pilot-4",
   "kind": "real",
   "corpus": [
     {
       "path": "../data/processed/news.jsonl",
-      "sha256": "69855e0fcec0f194fcc90b70f072ed9f2cee2da8d7a3efc5024bc2f1ef036209"
+      "sha256": "066e5a3f49e57eff62a17d75386667fa2bec0e30c9ed67ce68fb35d88c65fdee"
     },
     {
       "path": "../data/processed/sec.jsonl",
@@ -18,11 +18,11 @@
   ],
   "queries": {
     "path": "queries/nvda-q3.jsonl",
-    "sha256": "7bcc606cb293a26d2ca264de569299c8601e1782a72012a957cc302ecc39534f"
+    "sha256": "1fc84c622f41fd696e5fcfee39e564ae36c2b6790bb140b88eadcd408dd27e51"
   },
   "judgments": {
     "path": "judgments/nvda-q3-draft.tsv",
-    "sha256": "493f54029ab5460d549e2bc41411774a07ac5d83d6cf85280c28aab62457462c"
+    "sha256": "ce56fbed26ff4bc5a0b4ced00570c71cca812711a49c3a4daca7fccfaf04b965"
   },
   "cutoffs": [
     5,
@@ -30,8 +30,8 @@
   ],
   "judgment_selection": "Agent-drafted exhaustive judgments for all 741 query-passage pairs; no independent teammate adjudication yet.",
   "limitations": [
-    "Seven of eleven news records are headline-only; four are separate publisher-permitted excerpts of at most 100 words each.",
-    "Earnings materials are SEC-filed release, CFO commentary, and supplement; no licensed Q&A transcript is included.",
+    "All eleven searchable news records are attributed TECHi excerpts of at most 100 words; the original seven headline-only discovery candidates are retained only as raw metadata, and publisher diversity is limited.",
+    "Earnings materials are SEC-filed release, CFO commentary, and supplement; no licensed Q&A transcript is included. Secondary reporting about the call is classified as news.",
     "The SEC export includes the November 17 earnings 8-K and November 23 CEO-reinstatement 8-K; the November 12 resignation falls outside the agreed window.",
     "Relevance grades and citation QA require independent teammate review before final claims."
   ]

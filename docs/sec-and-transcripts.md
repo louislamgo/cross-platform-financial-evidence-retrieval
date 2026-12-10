@@ -34,7 +34,7 @@ work does not change the schema. Extra producer fields sit in `metadata`.
 From the repository root, with Python 3.11 or newer:
 
 ```sh
-python -m pip install -e ".[news,dev]"
+python -m pip install ".[news,dev]"
 export SEC_EDGAR_USER_AGENT="Your Name you@example.com"
 financial-evidence-sec --config config/events.json --output data/processed/sec.jsonl
 financial-evidence-earnings --config config/events.json --output data/processed/earnings_calls.jsonl

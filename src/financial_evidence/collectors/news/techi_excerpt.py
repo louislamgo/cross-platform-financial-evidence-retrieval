@@ -16,6 +16,7 @@ class ArticleSpec(NamedTuple):
     published_at: str
     prefix: str
     required_phrase: str
+    author: str = "Saad Warraich"
 
 
 ARTICLES = (
@@ -46,6 +47,62 @@ ARTICLES = (
         "2026-11-23T10:01:00-05:00",
         "nvidia's board has reinstated jensen huang",
         "November 23, 2026",
+    ),
+    ArticleSpec(
+        "https://www.techi.com/nvidia-13f-intel-stake-paper-loss-earnings-forecast/",
+        "Nvidia cut its Intel stake 25%; 13F implies a $6.7B paper loss this quarter",
+        "2026-11-16T18:24:00-05:00",
+        "nvidia cut its intel stake by a quarter",
+        "November 16, 2026",
+        "Umair Aslam",
+    ),
+    ArticleSpec(
+        "https://www.techi.com/nvidia-board-huang-return-75-percent-growth-forecast/",
+        "Nvidia rules out Huang’s return and lifts growth target to 75%; that needs 18% a quarter",
+        "2026-11-17T19:21:00-05:00",
+        "nvidia's board does not intend to bring jensen huang back",
+        "November 17, 2026",
+        "Omer Sheikh",
+    ),
+    ArticleSpec(
+        "https://www.techi.com/nvidia-export-control-committee-huang-resignation-stock-loss/",
+        "Nvidia sets up export-control committee; its $735B six-day loss came as chip stocks rose",
+        "2026-11-17T08:09:00-05:00",
+        "nvidia's board created a standing committee",
+        "November 17, 2026",
+        "Nouman S. Ghumman",
+    ),
+    ArticleSpec(
+        "https://www.techi.com/nvidia-supply-commitments-memory-micron-margin-comparison/",
+        "Nvidia’s supply commitments hit $390B, mostly memory; Micron’s margin now tops Nvidia’s",
+        "2026-11-18T01:33:00-05:00",
+        "nvidia's commitments to its suppliers rose to $390 billion",
+        "November 17, 2026",
+        "Umair Aslam",
+    ),
+    ArticleSpec(
+        "https://www.techi.com/us-chip-export-rule-takes-effect-nvidia-halts-h200-china-sales/",
+        "US chip rule takes effect as Nvidia halts H200 sales to China, $2.4B last quarter",
+        "2026-11-19T03:14:00-05:00",
+        "the us commerce department's new limits on advanced ai chips",
+        "November 19, 2026",
+        "Nouman S. Ghumman",
+    ),
+    ArticleSpec(
+        "https://www.techi.com/premarket-ai-hardware-stocks-rise-wednesday-early-gain-faded/",
+        "Premarket: AI hardware stocks up 3.9%; Wednesday’s 4.0% early gain ended as a 3.5% loss",
+        "2026-11-19T06:37:00-05:00",
+        "stocks tied to ai hardware rose in pre-market trading",
+        "November 19, 2026",
+        "Umair Aslam",
+    ),
+    ArticleSpec(
+        "https://www.techi.com/premarket-ai-hardware-stocks-fall-thursday-early-gain-became-loss/",
+        "Premarket: AI hardware stocks down 4.8%; Thursday’s 3.9% early gain ended as a 3.5% loss",
+        "2026-11-20T07:44:00-05:00",
+        "ten ai hardware stocks were down 4.8%",
+        "November 20, 2026",
+        "Umair Aslam",
     ),
 )
 
@@ -80,7 +137,7 @@ def raw_row(page: str, spec: ArticleSpec = ARTICLES[0]) -> dict[str, object]:
         "body": excerpt_from_html(page, spec),
         "excerpt_only": True,
         "publisher": "TECHi",
-        "author": "Saad Warraich",
+        "author": spec.author,
         "rights_url": RIGHTS_URL,
     }
 

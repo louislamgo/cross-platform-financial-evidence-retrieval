@@ -7,8 +7,8 @@
       schema-valid `news` records with stable IDs, canonical links, and separate
       publication and observation times.
 - [x] Include a synthetic fixture and preprocessing tests for the handoff.
-- [x] Add four publisher-permitted, attributed excerpts to the NVIDIA pilot.
-- [ ] Obtain permitted article text for the remaining seven headline-only records.
+- [x] Add eleven publisher-permitted, attributed excerpts to the searchable NVIDIA pilot.
+- [x] Keep the seven earlier headline-only candidates as discovery metadata outside the searchable export.
 
 Use `src/financial_evidence/collectors/news/` and coordinate shared
 preprocessing changes under `src/financial_evidence/preprocessing/`.
@@ -74,11 +74,11 @@ body text; every exported record must be treated as headline-only.
 
 ```sh
 financial-evidence-news data/samples/nvda_q3fy27_news_headlines_raw.jsonl \
-  data/processed/news.jsonl --allow-headlines
-financial-evidence-load --strict data/processed/news.jsonl
+  data/processed/nvda_q3fy27_headlines_history.jsonl --allow-headlines
+financial-evidence-load --strict data/processed/nvda_q3fy27_headlines_history.jsonl
 ```
 
-The output path is `data/processed/news.jsonl` (ignored by Git). On December 8,
+The historical headline export is ignored by Git. On December 8,
 2026, this command produced 7 records from 7 distinct URLs, each with a stable
 ID, `source_type: news`, `published_at`, and `metadata.headline_only: true`.
 One record also has `observed_at`. Strict loading reported 7 records, 0
@@ -103,30 +103,29 @@ times were checked on publisher pages; the Kitco timestamp came from its
 `datePublished` page metadata. Publisher links are in the raw JSONL, so the
 handoff can be reproduced without copying article bodies.
 
-The seven titles remain headline-only. For the pilot, four additional TECHi
-articles supply 51-, 59-, 80-, and 85-word excerpts under its
-[attributed quotation policy](https://www.techi.com/faqs/). They cover November
-17 earnings, November 18 stock decline, November 20 accounting-inquiry news,
-and the November 23 leadership reversal. The preprocessor marks each
-`metadata.excerpt_only: true` and retains author, publisher, and policy URL.
-Each is a passage excerpt, not a complete article. The project-scoped
-`config/nvda-q3-fy2027.json` aligns the SEC export with this news window;
-`config/events.json` remains the broad placeholder. November 21–22 have no
-selected news, and seven articles still lack permitted body text.
+The seven titles above remain **discovery metadata only**. The current searchable
+pilot instead contains eleven TECHi articles from November 16–20 and 23. Each
+record stores one attributed 39–85-word excerpt under the publisher's
+[up-to-100-word quotation policy](https://www.techi.com/faqs/), a canonical
+citation URL, publisher time, author, and `metadata.excerpt_only: true`.
+No searchable news record is headline-only. The November 17 article on the
+board and growth forecast is **secondary coverage of the call**, not a Q&A
+transcript. This is short-excerpt coverage from a single publisher, not a
+full-article or multi-publisher news corpus. November 21–22 remain uncovered.
 
 ```sh
 financial-evidence-news-excerpt --output data/processed/techi_excerpt_raw.jsonl
-cat data/samples/nvda_q3fy27_news_headlines_raw.jsonl \
-  data/processed/techi_excerpt_raw.jsonl > data/processed/nvda_q3_news_raw.jsonl
-financial-evidence-news data/processed/nvda_q3_news_raw.jsonl \
-  data/processed/news.jsonl --allow-headlines
+financial-evidence-news data/processed/techi_excerpt_raw.jsonl \
+  data/processed/news.jsonl
 financial-evidence-load --strict data/processed/news.jsonl
 ```
 
-The fixed TECHi extractor fails if an expected paragraph disappears or exceeds
-the publisher's 100-word quotation limit. Recheck the publisher policy before
-redistributing the excerpts. The resulting eleven-record export is ignored by Git;
-share the actual JSONL bytes with the team for the frozen benchmark.
+On December 10, 2026, the pipeline exported 11 records from 11 distinct URLs.
+The strict loader reported 11 records, zero malformed rows, duplicate IDs, or
+missing citation fields. The fixed TECHi extractor fails if an expected
+paragraph disappears or exceeds the publisher's quotation limit. Recheck the
+publisher policy before redistributing the excerpts. The JSONL file is ignored
+by Git; share its exact bytes with the team for the frozen benchmark.
 
 ### Live GDELT check
 
@@ -136,7 +135,7 @@ November 17–19 with `--limit 20` returned 20 metadata rows. Preprocessing the
 second response retained three headlines, skipped 17 unrelated headlines, and
 the strict loader reported zero issues. One of the three was the Newsweek row
 above. Other candidates may have inaccessible publisher pages, differing
-headlines, or unverified publication times, so the curated export uses only
+headlines, or unverified publication times, so the historical seven-title discovery set includes only
 the checked Newsweek row from that response.
 
 ```sh

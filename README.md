@@ -9,8 +9,8 @@ The [proposed shared event](docs/corpus-scope.md) is NVIDIA Q3 FY2027 earnings,
 with an evidence window of November 16-23, 2026 (Eastern time), pending team confirmation.
 The [NVIDIA pilot](evaluation/nvda-q3-pilot-report.md) uses 57 real passages
 across three exports and includes draft relevance judgments and single-source
-BM25 baselines. Seven of eleven news records contain headlines only; four contain
-publisher-permitted excerpts. The earnings export contains SEC-filed release,
+BM25 baselines. All eleven searchable news records contain attributed,
+publisher-permitted excerpts of at most 100 words. The earnings export contains SEC-filed release,
 prepared remarks, and supplemental material, not a Q&A transcript.
 
 ## Run locally
@@ -22,7 +22,7 @@ on macOS or Linux. On Windows PowerShell, create the environment with
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[news,dev]"
+python -m pip install ".[news,dev]"
 financial-evidence-load --strict
 financial-evidence-web
 ```
@@ -132,7 +132,7 @@ the record counts + the transcript limits from the 2026-12-07 run.
 | Team member | Responsibility | Status |
 | --- | --- | --- |
 | Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and verified with three separate invented exports |
-| Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented. Eleven news records: seven headlines and four permitted excerpts. Additional article bodies pending |
+| Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented. Eleven attributed news excerpts; seven earlier headline-only candidates remain discovery metadata only |
 | Shreyash Bhatkar | SEC filings and earnings-call processing | [SEC and earnings handoff](docs/sec-and-transcripts.md) |
 | Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [NVIDIA pilot](evaluation/nvda-q3-pilot-report.md) runs on agent-drafted judgments; teammate review and citation QA pending |
 

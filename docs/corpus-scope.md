@@ -32,4 +32,4 @@ headlines and URLs, verify publisher dates and permitted body text, and mark
 any headline-only records for evaluation. The GDELT DOC API only covers a
 rolling recent window, so save a permitted local export for reproducibility.
 The [real-data pilot](../evaluation/nvda-q3-pilot-report.md) records the current
-eight-article selection, SEC and earnings exhibit coverage, and remaining gaps.
+eleven-article searchable selection, SEC and earnings exhibit coverage, and remaining gaps.

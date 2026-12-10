@@ -88,7 +88,7 @@ def extract_html(value: str, url: str) -> tuple[str, str | None]:
         import trafilatura
         from lxml import html as lxml_html
     except ImportError as error:
-        raise ValueError('HTML extraction requires pip install -e ".[news]"') from error
+        raise ValueError('HTML extraction requires pip install ".[news]"') from error
     extracted = trafilatura.extract(
         value, url=url, output_format="json", with_metadata=True, include_comments=False
     )

@@ -29,7 +29,7 @@ create it with `python3 -m venv .venv`.
 
 ```sh
 source .venv/bin/activate
-python -m pip install -e ".[news,dev]"
+python -m pip install ".[news,dev]"
 python evaluation/scripts/evaluate.py run \
   --manifest evaluation/demo_manifest.json \
   --output evaluation/results/demo-run-1
