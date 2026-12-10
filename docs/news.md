@@ -7,8 +7,8 @@
       schema-valid `news` records with stable IDs, canonical links, and separate
       publication and observation times.
 - [x] Include a synthetic fixture and preprocessing tests for the handoff.
-- [ ] Collect a permitted real article corpus, check publisher dates and text
-      quality, and share its local path for integration.
+- [x] Add one publisher-permitted, attributed 51-word excerpt to the NVIDIA pilot.
+- [ ] Obtain permitted article text for the remaining seven headline-only records.
 
 Use `src/financial_evidence/collectors/news/` and coordinate shared
 preprocessing changes under `src/financial_evidence/preprocessing/`.
@@ -103,15 +103,28 @@ times were checked on publisher pages; the Kitco timestamp came from its
 `datePublished` page metadata. Publisher links are in the raw JSONL, so the
 handoff can be reproduced without copying article bodies.
 
-No article body has yet been cleared for storage and redistribution in the
-team corpus. Do not treat these titles as full-text passages in retrieval
-evaluation. November 21–22 remain coverage gaps, and the team has not yet
-confirmed this proposed event scope. The `config/events.json` on `main` is
-still marked as a placeholder and lists a different NVIDIA window
-(November 17–December 7); the team must align that config before generating
-combined exports or relevance judgments. To add full-text passages, obtain a
-source with suitable reuse terms or permission, put its permitted `body` or
-`html` in a local raw JSONL row, and rerun without `--allow-headlines`.
+The seven titles remain headline-only. For the pilot, one additional TECHi
+article supplies a 51-word excerpt under its [attributed quotation policy](https://www.techi.com/faqs/).
+The preprocessor marks it `metadata.excerpt_only: true` and retains its author,
+publisher, and policy URL. This is a passage excerpt, not the complete article.
+Its publisher timestamp is November 18 at 16:30 Eastern. The project-scoped
+`config/nvda-q3-fy2027.json` aligns the SEC export with this news window;
+`config/events.json` remains the broad placeholder. November 21–22 have no
+selected news, and seven articles still lack permitted body text.
+
+```sh
+financial-evidence-news-excerpt --output data/processed/techi_excerpt_raw.jsonl
+cat data/samples/nvda_q3fy27_news_headlines_raw.jsonl \
+  data/processed/techi_excerpt_raw.jsonl > data/processed/nvda_q3_news_raw.jsonl
+financial-evidence-news data/processed/nvda_q3_news_raw.jsonl \
+  data/processed/news.jsonl --allow-headlines
+financial-evidence-load --strict data/processed/news.jsonl
+```
+
+The fixed TECHi extractor fails if its expected paragraph disappears or exceeds
+the publisher's 100-word quotation limit. Recheck the publisher policy before
+redistributing the excerpt. The resulting eight-record export is ignored by Git;
+share the actual JSONL bytes with the team for the frozen benchmark.
 
 ### Live GDELT check
 

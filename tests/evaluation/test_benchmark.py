@@ -76,6 +76,20 @@ def test_demo_runs_existing_bm25_and_reproduces_metrics(frozen, tmp_path):
     assert first["judgment_coverage"]["retrieved_fraction"] == 1
     # q003 and q005 each miss the relevant filing, whose wording differs.
     assert first["aggregate"]["5"]["precision"] == pytest.approx((3 + 3 + 2 + 1 + 2) / 25)
+    assert set(first["single_source_baselines"]) == {
+        "news",
+        "sec_filing",
+        "earnings_call",
+        "company_announcement",
+    }
+    assert all(
+        0 <= row["source_coverage"] <= 0.25
+        for baseline in first["single_source_baselines"].values()
+        for row in baseline.values()
+    )
+    assert first["aggregate"]["5"]["source_coverage"] > 0.25
+    assert (tmp_path / "first/baseline_per_query.tsv").is_file()
+    assert "Single-source BM25 baselines" in (tmp_path / "first/report.md").read_text()
     assert (tmp_path / "first/per_query.tsv").read_bytes() == (
         tmp_path / "second/per_query.tsv"
     ).read_bytes()
@@ -264,10 +278,10 @@ def test_qa_sampling_reproducibly_includes_cases_outside_first_five():
             contents="Test",
             source_url="https://example.com",
             observed_at="2026-12-01" if i == 8 else None,
-            metadata={"headline_only": i == 7},
+            metadata={"headline_only": i == 7, "excerpt_only": i == 9},
         )
         for i in range(10)
     ]
-    expected = ["0", "1", "2", "3", "4", "7", "8"]
+    expected = ["0", "1", "2", "3", "4", "7", "8", "9"]
     assert [doc.id for doc in citation_sample(tuple(reversed(rows)))] == expected
     assert [doc.id for doc in citation_sample(tuple(rows))] == expected

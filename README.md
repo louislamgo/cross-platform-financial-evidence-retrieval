@@ -1,12 +1,17 @@
 # Cross-Platform Financial Evidence Retrieval Engine
 
 A CS 410 web-based retrieval engine that ranks and presents cited financial
-evidence from news, SEC filings, and earnings-call transcripts. The current
-implementation searches a small invented corpus or local JSONL files supplied
-by teammates. Company announcements are also supported by the shared schema.
+evidence from news, SEC filings, and earnings materials. It searches an invented
+demo corpus by default or local JSONL files supplied by teammates. Company
+announcements are also supported by the shared schema.
 
 The [proposed shared event](docs/corpus-scope.md) is NVIDIA Q3 FY2027 earnings,
 with an evidence window of November 16-23, 2026 (Eastern time), pending team confirmation.
+The [NVIDIA pilot](evaluation/nvda-q3-pilot-report.md) uses 52 real passages
+across three exports and includes draft relevance judgments and single-source
+BM25 baselines. Seven of eight news records contain headlines only; one contains
+a publisher-permitted excerpt. The earnings export contains SEC-filed release,
+prepared remarks, and supplemental material, not a Q&A transcript.
 
 ## Run locally
 
@@ -103,14 +108,14 @@ Use `--strict` for team handoff checks.
 ## SEC filings and earnings calls
 
 Install from the repository root with the news extra and the dev extra, then
-declare a SEC user agent. The collectors read companies and event windows only
-from `config/events.json`. The checked-in list is a placeholder.
+declare a SEC user agent. Collectors accept `--config`; the NVIDIA pilot uses
+`config/nvda-q3-fy2027.json`. The broader `config/events.json` is a placeholder.
 
 ```sh
 python -m pip install ".[news,dev]"
 export SEC_EDGAR_USER_AGENT="Your Name you@example.com"
-financial-evidence-sec --config config/events.json --output data/processed/sec.jsonl
-financial-evidence-earnings --config config/events.json --output data/processed/earnings_calls.jsonl
+financial-evidence-sec --config config/nvda-q3-fy2027.json --output data/processed/sec.jsonl
+financial-evidence-earnings --config config/nvda-q3-fy2027.json --output data/processed/earnings_calls.jsonl
 financial-evidence-load --strict data/processed/sec.jsonl data/processed/earnings_calls.jsonl
 python -m pytest
 ruff check .
@@ -127,9 +132,9 @@ the record counts + the transcript limits from the 2026-12-07 run.
 | Team member | Responsibility | Status |
 | --- | --- | --- |
 | Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and verified with three separate invented exports |
-| Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented. Seven real headline records exported. Full-text corpus pending |
+| Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented. Eight news records: seven headlines and one permitted excerpt. Additional article bodies pending |
 | Shreyash Bhatkar | SEC filings and earnings-call processing | [SEC and earnings handoff](docs/sec-and-transcripts.md) |
-| Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [Benchmark and team QA pending](docs/evaluation.md) |
+| Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [NVIDIA pilot](evaluation/nvda-q3-pilot-report.md) runs on agent-drafted judgments; teammate review and citation QA pending |
 
 ### Architecture and layout
 
@@ -165,9 +170,9 @@ script and observed output.
 ## Limitations and data use
 
 The baseline matches words without semantic expansion. It indexes passages in
-memory per process and reloads them at startup. The demo verifies that the
-pieces work together. Real-data coverage, relevance, and citation accuracy
-require teammate exports and benchmark judgments.
+memory per process and reloads them at startup. The NVIDIA pilot verifies
+combined retrieval on real exports. Its draft judgments are not independent
+human ground truth, and source citation QA is pending.
 
 Use invented, public-domain, licensed, or otherwise permitted text and respect
 the source's terms, including restrictions on transcript and article

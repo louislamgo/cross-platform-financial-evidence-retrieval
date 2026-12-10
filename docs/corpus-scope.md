@@ -1,7 +1,8 @@
 # Proposed shared event scope
 
-Confirm this case with all four team members before freezing the combined corpus
-and relevance judgments.
+This is the selected working case. Confirm it with all four team members before
+presenting the pilot judgments as the final benchmark. The scoped collector
+configuration is [`config/nvda-q3-fy2027.json`](../config/nvda-q3-fy2027.json).
 
 | Field | Selection |
 | --- | --- |
@@ -23,9 +24,11 @@ or explicit exceptions in the handoff.
 
 - [NVIDIA Q3 FY2027 earnings release](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx)
 - [SEC Form 8-K filed November 17, 2026](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm)
-- [Earnings-call transcript hosted for NVIDIA](https://s201.q4cdn.com/141608511/files/content_files/NVDA-3Q27-Earnings-Transcript.pdf). It is marked with third-party copyright; confirm reuse terms before exporting transcript passages.
+- [Earnings-call transcript hosted for NVIDIA](https://s201.q4cdn.com/141608511/files/content_files/NVDA-3Q27-Earnings-Transcript.pdf). Its opening text and Bloomberg notice prohibit reproduction or transcription without consent; no Q&A transcript is exported.
 
 The news pipeline discovers candidate articles for this event. Review their
 headlines and URLs, verify publisher dates and permitted body text, and mark
 any headline-only records for evaluation. The GDELT DOC API only covers a
 rolling recent window, so save a permitted local export for reproducibility.
+The [real-data pilot](../evaluation/nvda-q3-pilot-report.md) records the current
+eight-article selection, SEC and earnings exhibit coverage, and remaining gaps.

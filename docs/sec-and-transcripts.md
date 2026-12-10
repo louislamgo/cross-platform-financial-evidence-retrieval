@@ -1,5 +1,14 @@
 # Filing and earnings-call handoff
 
+**NVIDIA pilot update (December 9, 2026):** The scoped
+[`config/nvda-q3-fy2027.json`](../config/nvda-q3-fy2027.json) rebuilds the
+November 16–23 event with 3 SEC passages and 41 SEC exhibit passages. The
+combined three-source strict load has 52 records and zero issues. See the
+[pilot report](../evaluation/nvda-q3-pilot-report.md) for exact inputs and
+evaluation. The historical multi-company placeholder run documented below is
+separate from this pilot. NVIDIA's hosted Q&A transcript carries explicit
+reproduction and redistribution restrictions and remains outside the export.
+
 **Owner** Shreyash Bhatkar
 
 - [x] Complete SEC filing collection and earnings-call passage extraction.

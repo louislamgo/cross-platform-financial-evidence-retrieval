@@ -13,6 +13,7 @@ from financial_evidence.collectors.news.preprocess import (
     preprocess_rows,
     split_passages,
 )
+from financial_evidence.collectors.news.techi_excerpt import excerpt_from_html, raw_row
 from financial_evidence.integration.jsonl_loader import load_jsonl
 
 
@@ -226,3 +227,37 @@ def test_short_or_malformed_rows_are_reported_without_stopping_other_rows():
 def test_split_passages_bounds_long_unpunctuated_text():
     passages = split_passages(" ".join(["word"] * 123), max_words=40)
     assert [len(passage.split()) for passage in passages] == [40, 40, 40, 3]
+
+
+def test_permitted_excerpt_is_short_attributed_and_searchable():
+    page = """<html><body><article><h1>Nvidia stock report</h1>
+    <p>Nvidia shares fell 2.9% on Wednesday, November 18, 2026, after the earnings
+    release. The article describes how shares opened higher and then closed lower
+    during the regular trading session. This paragraph is an invented test fixture
+    about the timing of the stock move.</p></article></body></html>"""
+    row = raw_row(page)
+    assert 20 <= len(excerpt_from_html(page).split()) <= 100
+    assert row["publisher"] == "TECHi"
+    report = preprocess_rows([row])
+    assert not report.issues
+    assert len(report.documents) == 1
+    doc = report.documents[0]
+    assert doc.metadata["excerpt_only"] is True
+    assert doc.metadata["headline_only"] is False
+    assert doc.section == "Permitted news excerpt"
+
+
+def test_excerpt_label_requires_article_text():
+    report = preprocess_rows(
+        [
+            {
+                "company": "NVIDIA",
+                "title": "NVIDIA earnings headline",
+                "source_url": "https://example.com/news",
+                "excerpt_only": True,
+            }
+        ],
+        allow_headlines=True,
+    )
+    assert not report.documents
+    assert "excerpt_only requires article text" in str(report.issues[0])

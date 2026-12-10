@@ -1,0 +1,625 @@
+query_id	passage_id	relevance	reason
+nvda-q001	news:0af14f98716ca89df7fa:0001	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	news:f2c67783f3024deed387:0001	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	news:d69a506a05e175896a39:0001	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	news:07a05f82b92ec6f62a01:0001	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	news:3df7e9cad89ee1148192:0001	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	news:de364189a580c8836e3d:0001	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	news:c259c010699a204981b9:0001	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	news:b1a839c8875e6cfcc37a:0001	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	sec:000104581026000088:a8daab6bc3ad670f	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	sec:000104581026000088:68d1d85a16c29c3e	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	sec:000104581026000088:76d83a2a8cff1319	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:cbe4f9ef747ace21	2	Release reports total revenue and 103% year-over-year growth.
+nvda-q001	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:7bb98125439f6221	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:4049da845072a021	1	Data Center segment growth is relevant context but not company-wide growth.
+nvda-q001	earnings:000104581026000088:9fee9cd346e4bfb9	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:f7e869b19ea4a063	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:298eaa91e14124a8	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:2dbb1f76c5174994	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:60279cab34e13e4a	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:bcd6baeef21e075e	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:afd5526000a77a9d	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:d8294cb1efe69b63	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:31967d4af6995e97	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:05d1279507fb1423	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:9418e9047ce0bc1a	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:692eb88413f39339	2	CFO commentary repeats total revenue and 103% year-over-year growth.
+nvda-q001	earnings:000104581026000088:f9dac3d86e587659	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:55c996923349a73f	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:f1c404b180373bb8	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:66709a3850d6b882	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:6a7086adc78f3c82	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:9b24ba04250a651d	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:3682520e0d39bc33	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:6d19eae1730fc36c	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:65906c953c0a44b2	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:57f4630187b9ce80	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:10ef119deee15ce2	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:35b8f32c119b22e1	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:b751120efb4eb32d	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:ce4abecb51957bc4	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:f2d07ae2371c6918	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:4158edd26f5f66be	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:ff041cb4be213c33	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:57a3895d4f3c5574	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q001	earnings:000104581026000088:6854971d74972394	0	Does not give company-wide year-over-year Q3 revenue growth.
+nvda-q002	news:0af14f98716ca89df7fa:0001	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	news:f2c67783f3024deed387:0001	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	news:d69a506a05e175896a39:0001	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	news:07a05f82b92ec6f62a01:0001	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	news:3df7e9cad89ee1148192:0001	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	news:de364189a580c8836e3d:0001	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	news:c259c010699a204981b9:0001	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	news:b1a839c8875e6cfcc37a:0001	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	sec:000104581026000088:a8daab6bc3ad670f	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	sec:000104581026000088:68d1d85a16c29c3e	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	sec:000104581026000088:76d83a2a8cff1319	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:cbe4f9ef747ace21	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:7bb98125439f6221	2	Release gives fourth-quarter revenue guidance of $130 billion plus or minus 3%.
+nvda-q002	earnings:000104581026000088:4049da845072a021	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:9fee9cd346e4bfb9	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:f7e869b19ea4a063	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:298eaa91e14124a8	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:2dbb1f76c5174994	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:60279cab34e13e4a	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:bcd6baeef21e075e	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:afd5526000a77a9d	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:d8294cb1efe69b63	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:31967d4af6995e97	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:05d1279507fb1423	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:9418e9047ce0bc1a	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:692eb88413f39339	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:f9dac3d86e587659	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:55c996923349a73f	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:f1c404b180373bb8	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:66709a3850d6b882	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:6a7086adc78f3c82	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:9b24ba04250a651d	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:3682520e0d39bc33	2	CFO commentary gives the same fourth-quarter revenue outlook.
+nvda-q002	earnings:000104581026000088:6d19eae1730fc36c	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:65906c953c0a44b2	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:57f4630187b9ce80	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:10ef119deee15ce2	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:35b8f32c119b22e1	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:b751120efb4eb32d	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:ce4abecb51957bc4	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:f2d07ae2371c6918	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:4158edd26f5f66be	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:ff041cb4be213c33	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:57a3895d4f3c5574	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q002	earnings:000104581026000088:6854971d74972394	0	Does not give management Q4 FY2027 revenue guidance.
+nvda-q003	news:0af14f98716ca89df7fa:0001	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	news:f2c67783f3024deed387:0001	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	news:d69a506a05e175896a39:0001	2	Dated November 18 headline states NVIDIA shares slipped.
+nvda-q003	news:07a05f82b92ec6f62a01:0001	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	news:3df7e9cad89ee1148192:0001	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	news:de364189a580c8836e3d:0001	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	news:c259c010699a204981b9:0001	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	news:b1a839c8875e6cfcc37a:0001	2	Licensed excerpt reports the November 18 close and 2.9% decline.
+nvda-q003	sec:000104581026000088:a8daab6bc3ad670f	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	sec:000104581026000088:68d1d85a16c29c3e	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	sec:000104581026000088:76d83a2a8cff1319	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:cbe4f9ef747ace21	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:7bb98125439f6221	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:4049da845072a021	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:9fee9cd346e4bfb9	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:f7e869b19ea4a063	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:298eaa91e14124a8	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:2dbb1f76c5174994	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:60279cab34e13e4a	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:bcd6baeef21e075e	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:afd5526000a77a9d	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:d8294cb1efe69b63	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:31967d4af6995e97	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:05d1279507fb1423	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:9418e9047ce0bc1a	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:692eb88413f39339	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:f9dac3d86e587659	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:55c996923349a73f	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:f1c404b180373bb8	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:66709a3850d6b882	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:6a7086adc78f3c82	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:9b24ba04250a651d	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:3682520e0d39bc33	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:6d19eae1730fc36c	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:65906c953c0a44b2	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:57f4630187b9ce80	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:10ef119deee15ce2	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:35b8f32c119b22e1	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:b751120efb4eb32d	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:ce4abecb51957bc4	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:f2d07ae2371c6918	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:4158edd26f5f66be	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:ff041cb4be213c33	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:57a3895d4f3c5574	0	Does not establish NVIDIA share direction on November 18.
+nvda-q003	earnings:000104581026000088:6854971d74972394	0	Does not establish NVIDIA share direction on November 18.
+nvda-q004	news:0af14f98716ca89df7fa:0001	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	news:f2c67783f3024deed387:0001	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	news:d69a506a05e175896a39:0001	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	news:07a05f82b92ec6f62a01:0001	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	news:3df7e9cad89ee1148192:0001	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	news:de364189a580c8836e3d:0001	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	news:c259c010699a204981b9:0001	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	news:b1a839c8875e6cfcc37a:0001	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	sec:000104581026000088:a8daab6bc3ad670f	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	sec:000104581026000088:68d1d85a16c29c3e	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	sec:000104581026000088:76d83a2a8cff1319	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:cbe4f9ef747ace21	1	Release provides Data Center revenue growth but no explicit driver.
+nvda-q004	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:7bb98125439f6221	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:4049da845072a021	1	Rubin ramp and segment growth appear together without a direct causal statement.
+nvda-q004	earnings:000104581026000088:9fee9cd346e4bfb9	1	Customer adoption supplies product demand context, not a direct Q3 growth attribution.
+nvda-q004	earnings:000104581026000088:f7e869b19ea4a063	1	Meta collaboration supplies context about infrastructure demand.
+nvda-q004	earnings:000104581026000088:298eaa91e14124a8	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:2dbb1f76c5174994	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:60279cab34e13e4a	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:bcd6baeef21e075e	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:afd5526000a77a9d	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:d8294cb1efe69b63	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:31967d4af6995e97	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:05d1279507fb1423	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:9418e9047ce0bc1a	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:692eb88413f39339	2	CFO commentary explicitly links Data Center platform growth to Rubin, Vera, and Blackwell Ultra.
+nvda-q004	earnings:000104581026000088:f9dac3d86e587659	1	China Hopper shipment amount and product context partly describe the segment.
+nvda-q004	earnings:000104581026000088:55c996923349a73f	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:f1c404b180373bb8	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:66709a3850d6b882	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:6a7086adc78f3c82	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:9b24ba04250a651d	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:3682520e0d39bc33	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:6d19eae1730fc36c	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:65906c953c0a44b2	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:57f4630187b9ce80	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:10ef119deee15ce2	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:35b8f32c119b22e1	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:b751120efb4eb32d	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:ce4abecb51957bc4	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:f2d07ae2371c6918	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:4158edd26f5f66be	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:ff041cb4be213c33	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:57a3895d4f3c5574	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q004	earnings:000104581026000088:6854971d74972394	0	Does not link a driver to Q3 Data Center business growth.
+nvda-q005	news:0af14f98716ca89df7fa:0001	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	news:f2c67783f3024deed387:0001	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	news:d69a506a05e175896a39:0001	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	news:07a05f82b92ec6f62a01:0001	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	news:3df7e9cad89ee1148192:0001	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	news:de364189a580c8836e3d:0001	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	news:c259c010699a204981b9:0001	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	news:b1a839c8875e6cfcc37a:0001	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	sec:000104581026000088:a8daab6bc3ad670f	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	sec:000104581026000088:68d1d85a16c29c3e	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	sec:000104581026000088:76d83a2a8cff1319	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:cbe4f9ef747ace21	2	Release states Q3 GAAP gross margin was 74.8%.
+nvda-q005	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:7bb98125439f6221	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:4049da845072a021	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:9fee9cd346e4bfb9	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:f7e869b19ea4a063	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:298eaa91e14124a8	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:2dbb1f76c5174994	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:60279cab34e13e4a	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:bcd6baeef21e075e	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:afd5526000a77a9d	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:d8294cb1efe69b63	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:31967d4af6995e97	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:05d1279507fb1423	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:9418e9047ce0bc1a	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:692eb88413f39339	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:f9dac3d86e587659	1	CFO commentary discusses margin direction but not the reported percentage.
+nvda-q005	earnings:000104581026000088:55c996923349a73f	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:f1c404b180373bb8	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:66709a3850d6b882	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:6a7086adc78f3c82	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:9b24ba04250a651d	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:3682520e0d39bc33	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:6d19eae1730fc36c	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:65906c953c0a44b2	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:57f4630187b9ce80	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:10ef119deee15ce2	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:35b8f32c119b22e1	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:b751120efb4eb32d	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:ce4abecb51957bc4	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:f2d07ae2371c6918	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:4158edd26f5f66be	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:ff041cb4be213c33	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:57a3895d4f3c5574	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q005	earnings:000104581026000088:6854971d74972394	0	Does not give or characterize reported Q3 GAAP gross margin.
+nvda-q006	news:0af14f98716ca89df7fa:0001	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	news:f2c67783f3024deed387:0001	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	news:d69a506a05e175896a39:0001	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	news:07a05f82b92ec6f62a01:0001	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	news:3df7e9cad89ee1148192:0001	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	news:de364189a580c8836e3d:0001	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	news:c259c010699a204981b9:0001	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	news:b1a839c8875e6cfcc37a:0001	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	sec:000104581026000088:a8daab6bc3ad670f	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	sec:000104581026000088:68d1d85a16c29c3e	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	sec:000104581026000088:76d83a2a8cff1319	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:cbe4f9ef747ace21	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:7bb98125439f6221	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:4049da845072a021	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:9fee9cd346e4bfb9	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:f7e869b19ea4a063	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:298eaa91e14124a8	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:2dbb1f76c5174994	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:60279cab34e13e4a	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:bcd6baeef21e075e	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:afd5526000a77a9d	2	Release names acquisition costs, settlements, equity gains and tax effects excluded from non-GAAP results.
+nvda-q006	earnings:000104581026000088:d8294cb1efe69b63	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:31967d4af6995e97	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:05d1279507fb1423	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:9418e9047ce0bc1a	1	Reconciliation footnote defines acquisition-related costs and other adjustments.
+nvda-q006	earnings:000104581026000088:692eb88413f39339	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:f9dac3d86e587659	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:55c996923349a73f	2	CFO commentary identifies equity-security gains excluded from non-GAAP other income.
+nvda-q006	earnings:000104581026000088:f1c404b180373bb8	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:66709a3850d6b882	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:6a7086adc78f3c82	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:9b24ba04250a651d	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:3682520e0d39bc33	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:6d19eae1730fc36c	2	CFO commentary lists the adjustments excluded in the reconciliation.
+nvda-q006	earnings:000104581026000088:65906c953c0a44b2	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:57f4630187b9ce80	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:10ef119deee15ce2	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:35b8f32c119b22e1	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:b751120efb4eb32d	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:ce4abecb51957bc4	1	A second exhibit footnote identifies acquisition-related costs and other adjustments.
+nvda-q006	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:f2d07ae2371c6918	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:4158edd26f5f66be	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:ff041cb4be213c33	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:57a3895d4f3c5574	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q006	earnings:000104581026000088:6854971d74972394	0	Does not identify a GAAP-to-non-GAAP earnings adjustment.
+nvda-q007	news:0af14f98716ca89df7fa:0001	0	Does not identify the 8-K results item for this event.
+nvda-q007	news:f2c67783f3024deed387:0001	0	Does not identify the 8-K results item for this event.
+nvda-q007	news:d69a506a05e175896a39:0001	0	Does not identify the 8-K results item for this event.
+nvda-q007	news:07a05f82b92ec6f62a01:0001	0	Does not identify the 8-K results item for this event.
+nvda-q007	news:3df7e9cad89ee1148192:0001	0	Does not identify the 8-K results item for this event.
+nvda-q007	news:de364189a580c8836e3d:0001	0	Does not identify the 8-K results item for this event.
+nvda-q007	news:c259c010699a204981b9:0001	0	Does not identify the 8-K results item for this event.
+nvda-q007	news:b1a839c8875e6cfcc37a:0001	0	Does not identify the 8-K results item for this event.
+nvda-q007	sec:000104581026000088:a8daab6bc3ad670f	2	Form 8-K passage is under Item 2.02 and ties that item to the Q3 results release.
+nvda-q007	sec:000104581026000088:68d1d85a16c29c3e	0	Does not identify the 8-K results item for this event.
+nvda-q007	sec:000104581026000088:76d83a2a8cff1319	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:cbe4f9ef747ace21	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:7bb98125439f6221	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:4049da845072a021	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:9fee9cd346e4bfb9	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:f7e869b19ea4a063	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:298eaa91e14124a8	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:2dbb1f76c5174994	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:60279cab34e13e4a	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:bcd6baeef21e075e	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:afd5526000a77a9d	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:d8294cb1efe69b63	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:31967d4af6995e97	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:05d1279507fb1423	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:9418e9047ce0bc1a	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:692eb88413f39339	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:f9dac3d86e587659	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:55c996923349a73f	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:f1c404b180373bb8	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:66709a3850d6b882	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:6a7086adc78f3c82	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:9b24ba04250a651d	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:3682520e0d39bc33	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:6d19eae1730fc36c	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:65906c953c0a44b2	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:57f4630187b9ce80	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:10ef119deee15ce2	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:35b8f32c119b22e1	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:b751120efb4eb32d	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:ce4abecb51957bc4	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:f2d07ae2371c6918	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:4158edd26f5f66be	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:ff041cb4be213c33	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:57a3895d4f3c5574	0	Does not identify the 8-K results item for this event.
+nvda-q007	earnings:000104581026000088:6854971d74972394	0	Does not identify the 8-K results item for this event.
+nvda-q008	news:0af14f98716ca89df7fa:0001	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	news:f2c67783f3024deed387:0001	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	news:d69a506a05e175896a39:0001	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	news:07a05f82b92ec6f62a01:0001	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	news:3df7e9cad89ee1148192:0001	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	news:de364189a580c8836e3d:0001	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	news:c259c010699a204981b9:0001	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	news:b1a839c8875e6cfcc37a:0001	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	sec:000104581026000088:a8daab6bc3ad670f	2	Filing identifies the CFO Commentary as Exhibit 99.2 with its purpose.
+nvda-q008	sec:000104581026000088:68d1d85a16c29c3e	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	sec:000104581026000088:76d83a2a8cff1319	1	Exhibit list names CFO Commentary but omits the exhibit number in extracted text.
+nvda-q008	earnings:000104581026000088:cbe4f9ef747ace21	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:7bb98125439f6221	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:4049da845072a021	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:9fee9cd346e4bfb9	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:f7e869b19ea4a063	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:298eaa91e14124a8	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:2dbb1f76c5174994	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:60279cab34e13e4a	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:bcd6baeef21e075e	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:afd5526000a77a9d	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:d8294cb1efe69b63	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:31967d4af6995e97	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:05d1279507fb1423	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:9418e9047ce0bc1a	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:692eb88413f39339	1	Prepared remarks identify the commentary document but not its exhibit number.
+nvda-q008	earnings:000104581026000088:f9dac3d86e587659	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:55c996923349a73f	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:f1c404b180373bb8	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:66709a3850d6b882	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:6a7086adc78f3c82	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:9b24ba04250a651d	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:3682520e0d39bc33	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:6d19eae1730fc36c	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:65906c953c0a44b2	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:57f4630187b9ce80	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:10ef119deee15ce2	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:35b8f32c119b22e1	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:b751120efb4eb32d	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:ce4abecb51957bc4	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:f2d07ae2371c6918	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:4158edd26f5f66be	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:ff041cb4be213c33	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:57a3895d4f3c5574	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q008	earnings:000104581026000088:6854971d74972394	0	Does not identify the CFO commentary attached to the Q3 8-K.
+nvda-q009	news:0af14f98716ca89df7fa:0001	0	Does not provide the November 17 call start time.
+nvda-q009	news:f2c67783f3024deed387:0001	2	Earnings primer states the call starts at 22:00 GMT or 17:00 EST.
+nvda-q009	news:d69a506a05e175896a39:0001	0	Does not provide the November 17 call start time.
+nvda-q009	news:07a05f82b92ec6f62a01:0001	0	Does not provide the November 17 call start time.
+nvda-q009	news:3df7e9cad89ee1148192:0001	0	Does not provide the November 17 call start time.
+nvda-q009	news:de364189a580c8836e3d:0001	0	Does not provide the November 17 call start time.
+nvda-q009	news:c259c010699a204981b9:0001	0	Does not provide the November 17 call start time.
+nvda-q009	news:b1a839c8875e6cfcc37a:0001	0	Does not provide the November 17 call start time.
+nvda-q009	sec:000104581026000088:a8daab6bc3ad670f	0	Does not provide the November 17 call start time.
+nvda-q009	sec:000104581026000088:68d1d85a16c29c3e	0	Does not provide the November 17 call start time.
+nvda-q009	sec:000104581026000088:76d83a2a8cff1319	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:cbe4f9ef747ace21	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:7bb98125439f6221	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:4049da845072a021	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:9fee9cd346e4bfb9	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:f7e869b19ea4a063	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:298eaa91e14124a8	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:2dbb1f76c5174994	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:60279cab34e13e4a	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:bcd6baeef21e075e	2	Release states the call time as 2 p.m. Pacific or 5 p.m. Eastern.
+nvda-q009	earnings:000104581026000088:afd5526000a77a9d	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:d8294cb1efe69b63	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:31967d4af6995e97	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:05d1279507fb1423	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:9418e9047ce0bc1a	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:692eb88413f39339	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:f9dac3d86e587659	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:55c996923349a73f	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:f1c404b180373bb8	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:66709a3850d6b882	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:6a7086adc78f3c82	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:9b24ba04250a651d	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:3682520e0d39bc33	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:6d19eae1730fc36c	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:65906c953c0a44b2	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:57f4630187b9ce80	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:10ef119deee15ce2	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:35b8f32c119b22e1	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:b751120efb4eb32d	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:ce4abecb51957bc4	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:f2d07ae2371c6918	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:4158edd26f5f66be	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:ff041cb4be213c33	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:57a3895d4f3c5574	0	Does not provide the November 17 call start time.
+nvda-q009	earnings:000104581026000088:6854971d74972394	0	Does not provide the November 17 call start time.
+nvda-q010	news:0af14f98716ca89df7fa:0001	2	Pre-release headline says S&P 500 and Nasdaq futures fell.
+nvda-q010	news:f2c67783f3024deed387:0001	0	Does not describe pre-release US stock-index futures.
+nvda-q010	news:d69a506a05e175896a39:0001	0	Does not describe pre-release US stock-index futures.
+nvda-q010	news:07a05f82b92ec6f62a01:0001	0	Does not describe pre-release US stock-index futures.
+nvda-q010	news:3df7e9cad89ee1148192:0001	0	Does not describe pre-release US stock-index futures.
+nvda-q010	news:de364189a580c8836e3d:0001	0	Does not describe pre-release US stock-index futures.
+nvda-q010	news:c259c010699a204981b9:0001	0	Does not describe pre-release US stock-index futures.
+nvda-q010	news:b1a839c8875e6cfcc37a:0001	0	Does not describe pre-release US stock-index futures.
+nvda-q010	sec:000104581026000088:a8daab6bc3ad670f	0	Does not describe pre-release US stock-index futures.
+nvda-q010	sec:000104581026000088:68d1d85a16c29c3e	0	Does not describe pre-release US stock-index futures.
+nvda-q010	sec:000104581026000088:76d83a2a8cff1319	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:cbe4f9ef747ace21	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:7bb98125439f6221	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:4049da845072a021	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:9fee9cd346e4bfb9	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:f7e869b19ea4a063	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:298eaa91e14124a8	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:2dbb1f76c5174994	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:60279cab34e13e4a	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:bcd6baeef21e075e	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:afd5526000a77a9d	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:d8294cb1efe69b63	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:31967d4af6995e97	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:05d1279507fb1423	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:9418e9047ce0bc1a	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:692eb88413f39339	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:f9dac3d86e587659	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:55c996923349a73f	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:f1c404b180373bb8	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:66709a3850d6b882	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:6a7086adc78f3c82	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:9b24ba04250a651d	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:3682520e0d39bc33	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:6d19eae1730fc36c	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:65906c953c0a44b2	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:57f4630187b9ce80	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:10ef119deee15ce2	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:35b8f32c119b22e1	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:b751120efb4eb32d	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:ce4abecb51957bc4	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:f2d07ae2371c6918	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:4158edd26f5f66be	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:ff041cb4be213c33	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:57a3895d4f3c5574	0	Does not describe pre-release US stock-index futures.
+nvda-q010	earnings:000104581026000088:6854971d74972394	0	Does not describe pre-release US stock-index futures.
+nvda-q011	news:0af14f98716ca89df7fa:0001	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	news:f2c67783f3024deed387:0001	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	news:d69a506a05e175896a39:0001	2	Headline links the post-results slide to succession and China-business risks.
+nvda-q011	news:07a05f82b92ec6f62a01:0001	2	Headline links the post-results slide to CEO transition concerns.
+nvda-q011	news:3df7e9cad89ee1148192:0001	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	news:de364189a580c8836e3d:0001	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	news:c259c010699a204981b9:0001	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	news:b1a839c8875e6cfcc37a:0001	1	Excerpt confirms the post-results decline but does not identify its cause.
+nvda-q011	sec:000104581026000088:a8daab6bc3ad670f	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	sec:000104581026000088:68d1d85a16c29c3e	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	sec:000104581026000088:76d83a2a8cff1319	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:cbe4f9ef747ace21	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:7bb98125439f6221	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:4049da845072a021	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:9fee9cd346e4bfb9	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:f7e869b19ea4a063	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:298eaa91e14124a8	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:2dbb1f76c5174994	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:60279cab34e13e4a	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:bcd6baeef21e075e	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:afd5526000a77a9d	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:d8294cb1efe69b63	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:31967d4af6995e97	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:05d1279507fb1423	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:9418e9047ce0bc1a	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:692eb88413f39339	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:f9dac3d86e587659	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:55c996923349a73f	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:f1c404b180373bb8	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:66709a3850d6b882	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:6a7086adc78f3c82	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:9b24ba04250a651d	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:3682520e0d39bc33	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:6d19eae1730fc36c	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:65906c953c0a44b2	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:57f4630187b9ce80	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:10ef119deee15ce2	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:35b8f32c119b22e1	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:b751120efb4eb32d	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:ce4abecb51957bc4	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:f2d07ae2371c6918	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:4158edd26f5f66be	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:ff041cb4be213c33	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:57a3895d4f3c5574	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q011	earnings:000104581026000088:6854971d74972394	0	Does not connect a specific concern to the post-results market reaction.
+nvda-q012	news:0af14f98716ca89df7fa:0001	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	news:f2c67783f3024deed387:0001	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	news:d69a506a05e175896a39:0001	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	news:07a05f82b92ec6f62a01:0001	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	news:3df7e9cad89ee1148192:0001	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	news:de364189a580c8836e3d:0001	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	news:c259c010699a204981b9:0001	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	news:b1a839c8875e6cfcc37a:0001	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	sec:000104581026000088:a8daab6bc3ad670f	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	sec:000104581026000088:68d1d85a16c29c3e	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	sec:000104581026000088:76d83a2a8cff1319	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:cbe4f9ef747ace21	2	Release reports Q3 GAAP diluted earnings per share of $2.70.
+nvda-q012	earnings:000104581026000088:716ecbe0be9cb8dd	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:7bb98125439f6221	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:4049da845072a021	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:9fee9cd346e4bfb9	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:f7e869b19ea4a063	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:298eaa91e14124a8	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:2dbb1f76c5174994	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:60279cab34e13e4a	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:bcd6baeef21e075e	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:afd5526000a77a9d	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:d8294cb1efe69b63	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:31967d4af6995e97	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:e2fc46ac45b618fd	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:eb1790fe86f3da1b	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:05d1279507fb1423	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:d9ce7e5cc818d383	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:9418e9047ce0bc1a	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:692eb88413f39339	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:f9dac3d86e587659	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:55c996923349a73f	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:f1c404b180373bb8	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:66709a3850d6b882	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:6a7086adc78f3c82	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:9b24ba04250a651d	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:3d8cdb88851daa1a	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:3682520e0d39bc33	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:6d19eae1730fc36c	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:65906c953c0a44b2	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:57f4630187b9ce80	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:10ef119deee15ce2	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:35b8f32c119b22e1	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:c1fb92ffdf20ec75	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:b751120efb4eb32d	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:ce4abecb51957bc4	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:8aac2e4a8db089c3	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:f2d07ae2371c6918	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:4158edd26f5f66be	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:ff041cb4be213c33	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:57a3895d4f3c5574	0	Does not give reported Q3 GAAP diluted earnings per share.
+nvda-q012	earnings:000104581026000088:6854971d74972394	0	Does not give reported Q3 GAAP diluted earnings per share.

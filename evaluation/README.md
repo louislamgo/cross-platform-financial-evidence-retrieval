@@ -1,8 +1,26 @@
 # Retrieval benchmark
 
-Owner: Lucy Zhou. This starter evaluates the **existing** `BM25Retriever`; it does
-not modify ranking or the web app. It includes a runnable, synthetic benchmark.
-It is not the final evaluation of the combined real corpus.
+Owner: Lucy Zhou. This evaluates the existing `BM25Retriever` on both an
+invented demo and a provisional NVIDIA real-data pilot. The pilot judgments
+were drafted by an agent and still need teammate review.
+
+## Run the NVIDIA pilot
+
+Build the three exports using [news instructions](../docs/news.md) and the
+project-scoped SEC commands in [README](../README.md). Share the exact JSONL
+files with the evaluator; they are ignored by Git. From the repository root:
+
+```sh
+financial-evidence-load --strict \
+  data/processed/news.jsonl data/processed/sec.jsonl data/processed/earnings_calls.jsonl
+python evaluation/scripts/evaluate.py run \
+  --manifest evaluation/nvda-q3-pilot-manifest.json \
+  --output evaluation/results/nvda-q3-pilot-reproduction
+```
+
+The manifest checks SHA-256 hashes for all exports, the 12-query file, and
+the 624 draft judgments. See [pilot results](nvda-q3-pilot-report.md). The
+pilot is not a final teammate-reviewed benchmark.
 
 ## Run the demo now
 
@@ -28,7 +46,8 @@ Each run writes:
 
 | File | Contents |
 | --- | --- |
-| `per_query.tsv` | Precision@K and nDCG@K for each query and cutoff |
+| `per_query.tsv` | Precision@K, nDCG@K, and source coverage@K for each query and cutoff |
+| `baseline_per_query.tsv` | The same metrics for each single-source BM25 index |
 | `rankings.jsonl` | Exact query, intent, passage IDs, BM25 scores, ranks, and grades |
 | `summary.json` | Aggregate scores, counts, coverage, frozen configuration, environment, and code provenance |
 | `report.md` | Readable results, metric definitions, and limitations |
@@ -69,6 +88,12 @@ errors. Stable query IDs must not be recycled for different questions.
 
 - **Precision@K:** number of retrieved grades 1 or 2 in the first K ranks divided
   by K. Missing ranks count as nonrelevant; the denominator is never shortened.
+- **Source coverage@K:** distinct source types among the first K results divided
+  by the number of source types in the combined corpus.
+- **Single-source baselines:** index only news, SEC, or earnings materials, then
+  run the same queries and compare against the same global judgments and fixed-K
+  denominator. The baseline ideal nDCG uses all relevant corpus passages, so
+  unavailable source types count as missed evidence.
 - **DCG@K:** sum of `(2^grade - 1) / log2(rank + 1)` for ranks 1 through K.
 - **nDCG@K:** DCG divided by ideal DCG. The ideal sorts **all judgments for the
   query**, including relevant passages the retriever missed, by descending grade.
@@ -144,8 +169,8 @@ card and the expected value from independent evidence. All rows begin as
 `pending`.
 
 The script selects the first five passage IDs per available source type (all
-if fewer). It adds the first headline-only news entry by ID if that case is
-missing, then does the same for observation-date-only passages. This convenience
+if fewer). It adds the first headline-only and excerpt-only news entries by ID
+if missing, then does the same for observation-date-only passages. This convenience
 sample is deterministic. The report records sample counts per type.
 
 For every sampled passage, check three fields against the original source and
