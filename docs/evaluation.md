@@ -2,13 +2,13 @@
 
 **Owner** Lucy Zhou
 
-A runnable synthetic benchmark and a [52-passage NVIDIA pilot](../evaluation/nvda-q3-pilot-report.md)
+A runnable synthetic benchmark and a [57-passage NVIDIA pilot](../evaluation/nvda-q3-pilot-report.md)
 are available. Each run generates a citation QA worksheet tied to frozen inputs.
 Start with the [benchmark guide](../evaluation/README.md). The pilot includes
 single-source BM25 baselines, but its judgments are agent-drafted and still need
 teammate review before use as final evaluation evidence.
 
-- [x] Define 12 stable NVIDIA queries, a frozen corpus version, and draft
+- [x] Define 13 stable NVIDIA queries, a frozen corpus version, and draft
       judgments keyed by passage ID.
 - [x] Implement and run P@K, nDCG@K, source coverage, and single-source baselines.
 - [ ] Independently review judgments and complete citation QA before final claims.

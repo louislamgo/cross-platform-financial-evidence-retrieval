@@ -105,6 +105,7 @@
             <h3>{{ doc.title or "Untitled passage" }}</h3>
             <p class="byline">
               {{ doc.company or "Company unavailable" }}{% if doc.ticker %} ({{ doc.ticker }}){% endif %}
+              {% if doc.metadata.get("author") %}· {{ doc.metadata.author }}{% endif %}
               {% if doc.metadata.get("publisher") %}· {{ doc.metadata.publisher }}{% endif %}
               · {% if doc.citation_time %}
               {{ "Published" if doc.published_at else "Observed" }}

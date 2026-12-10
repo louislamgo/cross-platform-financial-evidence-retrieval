@@ -2,8 +2,10 @@
 
 **NVIDIA pilot update (December 9, 2026):** The scoped
 [`config/nvda-q3-fy2027.json`](../config/nvda-q3-fy2027.json) rebuilds the
-November 16–23 event with 3 SEC passages and 41 SEC exhibit passages. The
-combined three-source strict load has 52 records and zero issues. See the
+November 16–23 event with 5 SEC passages and 41 SEC exhibit passages. The
+SEC selection adds Item 5.02 for the November 23 CEO-reinstatement 8-K;
+earnings exhibits remain limited to results 8-Ks. The
+combined three-source strict load has 57 records and zero issues. See the
 [pilot report](../evaluation/nvda-q3-pilot-report.md) for exact inputs and
 evaluation. The historical multi-company placeholder run documented below is
 separate from this pilot. NVIDIA's hosted Q&A transcript carries explicit

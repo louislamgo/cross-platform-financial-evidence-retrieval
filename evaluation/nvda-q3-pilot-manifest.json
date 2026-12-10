@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "corpus_version": "nvda-q3-fy2027-pilot-1",
+  "corpus_version": "nvda-q3-fy2027-pilot-3",
   "kind": "real",
   "corpus": [
     {
       "path": "../data/processed/news.jsonl",
-      "sha256": "7fcfb1538cfd4dd5e1a113773334da035052c25c5545722eecdc91aadf5b11b1"
+      "sha256": "69855e0fcec0f194fcc90b70f072ed9f2cee2da8d7a3efc5024bc2f1ef036209"
     },
     {
       "path": "../data/processed/sec.jsonl",
-      "sha256": "a6a36c08a4fe79976764e8498cf21ccad5aeb28ae5a703f0a3ef04a86a6234b4"
+      "sha256": "05cec958b0c85d1eab3b544eddb8ae73bcffe1c732cee4e46dbda97ec9865c42"
     },
     {
       "path": "../data/processed/earnings_calls.jsonl",
@@ -18,20 +18,21 @@
   ],
   "queries": {
     "path": "queries/nvda-q3.jsonl",
-    "sha256": "eee5f9f39bac329d046316ca878faaedf0fad9ce4dfedbb8a9f2014fd47e0b73"
+    "sha256": "7bcc606cb293a26d2ca264de569299c8601e1782a72012a957cc302ecc39534f"
   },
   "judgments": {
     "path": "judgments/nvda-q3-draft.tsv",
-    "sha256": "a3bf4c9ee672da11dd71d2bc42c591f5ec15b8ee6ded12b5b3ea251d349f9304"
+    "sha256": "493f54029ab5460d549e2bc41411774a07ac5d83d6cf85280c28aab62457462c"
   },
   "cutoffs": [
     5,
     10
   ],
-  "judgment_selection": "Agent-drafted exhaustive judgments for all 624 query-passage pairs; no independent teammate adjudication yet.",
+  "judgment_selection": "Agent-drafted exhaustive judgments for all 741 query-passage pairs; no independent teammate adjudication yet.",
   "limitations": [
-    "Seven of eight news records are headline-only; the eighth is a publisher-permitted 51-word excerpt.",
+    "Seven of eleven news records are headline-only; four are separate publisher-permitted excerpts of at most 100 words each.",
     "Earnings materials are SEC-filed release, CFO commentary, and supplement; no licensed Q&A transcript is included.",
+    "The SEC export includes the November 17 earnings 8-K and November 23 CEO-reinstatement 8-K; the November 12 resignation falls outside the agreed window.",
     "Relevance grades and citation QA require independent teammate review before final claims."
   ]
 }

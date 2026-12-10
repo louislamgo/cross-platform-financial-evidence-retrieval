@@ -1,6 +1,7 @@
 """Company and event windows for the SEC and earnings collectors."""
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -37,6 +38,7 @@ class CompanyEvents:
     cik: str
     events: tuple[EventWindow, ...]
     permitted_materials: tuple[PermittedMaterial, ...] = ()
+    additional_sec_items: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -115,12 +117,19 @@ def _company(raw: object, index: int) -> CompanyEvents:
         _permitted(item, f"{where} permitted_materials[{item_index}]")
         for item_index, item in enumerate(materials_raw)
     ]
+    extra_items = raw.get("additional_sec_items", [])
+    if not isinstance(extra_items, list) or any(
+        not isinstance(item, str) or not re.fullmatch(r"\d{1,2}\.\d{2}", item.strip())
+        for item in extra_items
+    ):
+        raise ValueError(f"{where} additional_sec_items must be a list of item codes")
     return CompanyEvents(
         company=_text(raw.get("company"), f"{where} company"),
         ticker=_text(raw.get("ticker"), f"{where} ticker").upper(),
         cik=cik_text.zfill(10),
         events=tuple(events),
         permitted_materials=tuple(materials),
+        additional_sec_items=tuple(item.strip() for item in extra_items),
     )
 
 

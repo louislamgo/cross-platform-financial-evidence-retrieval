@@ -5,6 +5,7 @@
       "company": "NVIDIA Corporation",
       "ticker": "NVDA",
       "cik": "0001045810",
+      "additional_sec_items": ["5.02"],
       "events": [
         {
           "name": "Q3 FY2027 earnings",

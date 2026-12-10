@@ -213,9 +213,13 @@ def filing_rows(
 
 
 def select_filings(
-    rows: list[dict], company: CompanyEvents, *, sec_name: str = ""
+    rows: list[dict],
+    company: CompanyEvents,
+    *,
+    sec_name: str = "",
+    additional_8k_items: tuple[str, ...] = (),
 ) -> list[SelectedFiling]:
-    """Keep 10-K, 10-Q, and earnings 8-K filings inside the configured windows."""
+    """Keep periodic reports and selected 8-K items inside the event windows."""
     chosen: list[SelectedFiling] = []
     seen: set[str] = set()
     for row in rows:
@@ -229,7 +233,9 @@ def select_filings(
         event = matching_event(company, filed)
         if event is None:
             continue
-        if form == "8-K" and not _has_item(row.get("items") or "", "2.02"):
+        if form == "8-K" and not any(
+            _has_item(row.get("items") or "", item) for item in ("2.02", *additional_8k_items)
+        ):
             continue
         accession = row.get("accessionNumber") or ""
         if not accession or accession in seen:

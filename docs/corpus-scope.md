@@ -24,6 +24,7 @@ or explicit exceptions in the handoff.
 
 - [NVIDIA Q3 FY2027 earnings release](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx)
 - [SEC Form 8-K filed November 17, 2026](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm)
+- [SEC Form 8-K filed November 23, 2026](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090-index.htm), reporting the CEO reinstatement under Item 5.02.
 - [Earnings-call transcript hosted for NVIDIA](https://s201.q4cdn.com/141608511/files/content_files/NVDA-3Q27-Earnings-Transcript.pdf). Its opening text and Bloomberg notice prohibit reproduction or transcription without consent; no Q&A transcript is exported.
 
 The news pipeline discovers candidate articles for this event. Review their

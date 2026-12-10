@@ -230,7 +230,7 @@ def code_provenance() -> dict:
 
 
 def citation_sample(documents: tuple[FinancialDocument, ...]) -> list[FinancialDocument]:
-    """First five IDs per source, plus one example of each documented edge case."""
+    """First five IDs per source, every licensed excerpt, and date edge cases."""
     ordered = sorted(documents, key=lambda doc: doc.id)
     counts = Counter()
     selected = {}
@@ -238,11 +238,12 @@ def citation_sample(documents: tuple[FinancialDocument, ...]) -> list[FinancialD
         if counts[doc.source_type] < 5:
             selected[doc.id] = doc
             counts[doc.source_type] += 1
+        if doc.source_type == SourceType.NEWS and doc.metadata.get("excerpt_only") is True:
+            selected[doc.id] = doc
     for qualifies in (
         lambda doc: (
             doc.source_type == SourceType.NEWS and doc.metadata.get("headline_only") is True
         ),
-        lambda doc: doc.source_type == SourceType.NEWS and doc.metadata.get("excerpt_only") is True,
         lambda doc: doc.published_at is None and doc.observed_at is not None,
     ):
         if not any(qualifies(doc) for doc in selected.values()):

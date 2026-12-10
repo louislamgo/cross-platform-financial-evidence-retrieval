@@ -79,6 +79,33 @@ def test_placeholder_config_is_the_only_company_list():
     assert nvidia.events[-1].end.isoformat() == "2026-12-07"
 
 
+def test_nvda_scope_includes_governance_8k_for_sec_only():
+    company = load_config(ROOT / "config" / "nvda-q3-fy2027.json").companies[0]
+    assert company.additional_sec_items == ("5.02",)
+    rows = [
+        _row("8-K", "2026-11-17", "0001045810-26-000088", "2.02,9.01"),
+        _row("8-K", "2026-11-23", "0001045810-26-000090", "5.02,9.01"),
+    ]
+    earnings = select_filings(rows, company)
+    filing = select_filings(rows, company, additional_8k_items=company.additional_sec_items)
+    assert [item.accession_number for item in earnings] == ["0001045810-26-000088"]
+    assert [item.accession_number for item in filing] == [
+        "0001045810-26-000088",
+        "0001045810-26-000090",
+    ]
+
+
+def test_extra_sec_items_reject_malformed_codes(tmp_path):
+    config = tmp_path / "events.json"
+    config.write_text(
+        '{"companies":[{"company":"Example","ticker":"EX","cik":"1",'
+        '"events":[{"name":"Q3","start":"2026-11-16","end":"2026-11-23"}],'
+        '"additional_sec_items":["anything"]}]}'
+    )
+    with pytest.raises(ValueError, match="additional_sec_items"):
+        load_config(config)
+
+
 def test_select_filings_keeps_event_windows_and_earnings_8ks():
     company = CompanyEvents(
         company="Example Harbor Technologies",

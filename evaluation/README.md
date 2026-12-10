@@ -18,8 +18,8 @@ python evaluation/scripts/evaluate.py run \
   --output evaluation/results/nvda-q3-pilot-reproduction
 ```
 
-The manifest checks SHA-256 hashes for all exports, the 12-query file, and
-the 624 draft judgments. See [pilot results](nvda-q3-pilot-report.md). The
+The manifest checks SHA-256 hashes for all exports, the 13-query file, and
+the 741 draft judgments. See [pilot results](nvda-q3-pilot-report.md). The
 pilot is not a final teammate-reviewed benchmark.
 
 ## Run the demo now
@@ -169,8 +169,8 @@ card and the expected value from independent evidence. All rows begin as
 `pending`.
 
 The script selects the first five passage IDs per available source type (all
-if fewer). It adds the first headline-only and excerpt-only news entries by ID
-if missing, then does the same for observation-date-only passages. This convenience
+if fewer). It adds every excerpt-only news entry, then includes a headline-only
+and observation-date-only example if those cases are missing. This convenience
 sample is deterministic. The report records sample counts per type.
 
 For every sampled passage, check three fields against the original source and

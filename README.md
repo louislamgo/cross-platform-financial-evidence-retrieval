@@ -7,20 +7,20 @@ announcements are also supported by the shared schema.
 
 The [proposed shared event](docs/corpus-scope.md) is NVIDIA Q3 FY2027 earnings,
 with an evidence window of November 16-23, 2026 (Eastern time), pending team confirmation.
-The [NVIDIA pilot](evaluation/nvda-q3-pilot-report.md) uses 52 real passages
+The [NVIDIA pilot](evaluation/nvda-q3-pilot-report.md) uses 57 real passages
 across three exports and includes draft relevance judgments and single-source
-BM25 baselines. Seven of eight news records contain headlines only; one contains
-a publisher-permitted excerpt. The earnings export contains SEC-filed release,
+BM25 baselines. Seven of eleven news records contain headlines only; four contain
+publisher-permitted excerpts. The earnings export contains SEC-filed release,
 prepared remarks, and supplemental material, not a Q&A transcript.
 
 ## Run locally
 
-Use Python 3.11 or newer with pip. Run these commands from the repository root
+Use Python 3.12 with pip for the reproduced run. Run these commands from the repository root
 on macOS or Linux. On Windows PowerShell, create the environment with
 `py -3 -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1`.
 
 ```sh
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[news,dev]"
 financial-evidence-load --strict
@@ -132,7 +132,7 @@ the record counts + the transcript limits from the 2026-12-07 run.
 | Team member | Responsibility | Status |
 | --- | --- | --- |
 | Yi Ming Lin | Shared architecture and schema, JSONL integration, BM25, FastAPI UI, cited timeline, integration tests, and main documentation | Implemented and verified with three separate invented exports |
-| Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented. Eight news records: seven headlines and one permitted excerpt. Additional article bodies pending |
+| Zechen Duan | Financial-news collection and preprocessing | [News pipeline and handoff guide](docs/news.md) implemented. Eleven news records: seven headlines and four permitted excerpts. Additional article bodies pending |
 | Shreyash Bhatkar | SEC filings and earnings-call processing | [SEC and earnings handoff](docs/sec-and-transcripts.md) |
 | Lucy Zhou | Benchmark queries, relevance judgments, evaluation, and QA | [NVIDIA pilot](evaluation/nvda-q3-pilot-report.md) runs on agent-drafted judgments; teammate review and citation QA pending |
 

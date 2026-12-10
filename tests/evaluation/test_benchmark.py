@@ -278,10 +278,10 @@ def test_qa_sampling_reproducibly_includes_cases_outside_first_five():
             contents="Test",
             source_url="https://example.com",
             observed_at="2026-12-01" if i == 8 else None,
-            metadata={"headline_only": i == 7, "excerpt_only": i == 9},
+            metadata={"headline_only": i == 7, "excerpt_only": i in {6, 9}},
         )
         for i in range(10)
     ]
-    expected = ["0", "1", "2", "3", "4", "7", "8", "9"]
+    expected = ["0", "1", "2", "3", "4", "6", "7", "8", "9"]
     assert [doc.id for doc in citation_sample(tuple(reversed(rows)))] == expected
     assert [doc.id for doc in citation_sample(tuple(rows))] == expected

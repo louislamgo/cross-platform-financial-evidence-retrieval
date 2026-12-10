@@ -21,10 +21,6 @@ from fastapi.testclient import TestClient
 from financial_evidence.evaluation import QA_COLUMNS, Benchmark, checked_inputs
 from financial_evidence.web.app import create_app
 
-SEC_INDEX_URL = (
-    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/"
-    "0001045810-26-000088-index.htm"
-)
 SEC_ACCEPTANCE = ZoneInfo("America/New_York")
 LABELS = {
     "news": "News",
@@ -89,18 +85,13 @@ def card_for(document: dict) -> str:
         return match.group(1)
 
 
-def audit(template: Path, output: Path, manifest: Path, sec_cache: Path) -> dict[str, int]:
-    benchmark = Benchmark.model_validate_json(manifest.read_text(encoding="utf-8"))
-    report, _, _ = checked_inputs(benchmark, manifest.parent)
-    documents = {doc.id: doc.model_dump(mode="json") for doc in report.documents}
-    with template.open(encoding="utf-8", newline="") as source:
-        rows = list(csv.DictReader(source, delimiter="\t"))
-    expected_hash = hashlib.sha256(manifest.read_bytes()).hexdigest()
-    if any(row["manifest_sha256"] != expected_hash for row in rows):
-        raise ValueError("QA template belongs to a different manifest")
-
-    index_file = next(sec_cache.rglob("*0001045810-26-000088-index.json"))
-    index = json.loads(index_file.read_text(encoding="utf-8"))
+def filing_evidence(document: dict, cache: Path) -> tuple[str, datetime, dict[str, str]]:
+    metadata = document["metadata"]
+    accession = metadata["accession_number"]
+    cik = int(metadata["cik"])
+    stem = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/"
+    index_url = stem + accession + "-index.json"
+    index = json.loads(cached_bytes(cache, index_url))
     accepted = (
         datetime.strptime(index["filingInfo"]["acceptance-datetime"], "%Y-%m-%d %H:%M:%S")
         .replace(tzinfo=SEC_ACCEPTANCE)
@@ -111,8 +102,22 @@ def audit(template: Path, output: Path, manifest: Path, sec_cache: Path) -> dict
         for item in index["filingDocs"]["format-files"]["files"]
         if item.get("doc")
     }
+    return stem + accession + "-index.htm", accepted, filings
+
+
+def audit(template: Path, output: Path, manifest: Path, sec_cache: Path) -> dict[str, int]:
+    benchmark = Benchmark.model_validate_json(manifest.read_text(encoding="utf-8"))
+    report, _, _ = checked_inputs(benchmark, manifest.parent)
+    documents = {doc.id: doc.model_dump(mode="json") for doc in report.documents}
+    with template.open(encoding="utf-8", newline="") as source:
+        rows = list(csv.DictReader(source, delimiter="\t"))
+    expected_hash = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    if any(row["manifest_sha256"] != expected_hash for row in rows):
+        raise ValueError("QA template belongs to a different manifest")
+
     pages: dict[str, str] = {}
     cards: dict[str, str] = {}
+    filing_records: dict[str, tuple[str, datetime, dict[str, str]]] = {}
     os.environ["FINANCIAL_EVIDENCE_LLM_PROVIDER"] = "openai"
     os.environ.pop("OPENAI_API_KEY", None)
     checked_at = datetime.now(UTC).isoformat()
@@ -122,6 +127,9 @@ def audit(template: Path, output: Path, manifest: Path, sec_cache: Path) -> dict
         source_type = doc["source_type"]
         is_sec = source_type != "news"
         try:
+            if is_sec and url not in filing_records:
+                filing_records[url] = filing_evidence(doc, sec_cache)
+            index_url, accepted, filings = filing_records.get(url, (url, None, {}))
             if url not in pages:
                 if is_sec:
                     pages[url] = cached_bytes(sec_cache, url).decode("utf-8", "replace")
@@ -141,10 +149,16 @@ def audit(template: Path, output: Path, manifest: Path, sec_cache: Path) -> dict
                 file_name = url.rsplit("/", 1)[-1]
                 source_valid = (file_name in filings) if is_sec else True
                 source_valid &= content_matches(doc["contents"], pages[url])
+                if doc["metadata"].get("excerpt_only") is True:
+                    source_valid &= doc["metadata"].get("author", "") in card
+                    source_valid &= doc["metadata"].get("publisher", "") in card
+                    source_valid &= not re.search(
+                        r'<a class="citation"[^>]*rel="[^"]*nofollow', card
+                    )
                 row["status"] = (
                     "pass" if row["actual_value"] == url and source_valid else "mismatch"
                 )
-                row["evidence_url_or_location"] = SEC_INDEX_URL if is_sec else url
+                row["evidence_url_or_location"] = index_url
                 row["notes"] = (
                     "SEC original HTML from local EDGAR cache" if is_sec else "Live publisher page"
                 )
@@ -158,7 +172,7 @@ def audit(template: Path, output: Path, manifest: Path, sec_cache: Path) -> dict
                 row["status"] = (
                     "pass" if row["actual_value"] == expected_label and kind_valid else "mismatch"
                 )
-                row["evidence_url_or_location"] = SEC_INDEX_URL if is_sec else url
+                row["evidence_url_or_location"] = index_url
                 row["notes"] = (
                     f"Schema source_type={source_type}; material_kind={doc['metadata'].get('material_kind', '')}"
                 )
@@ -173,7 +187,7 @@ def audit(template: Path, output: Path, manifest: Path, sec_cache: Path) -> dict
                 row["status"] = (
                     "pass" if row["actual_value"] == row["expected_value"] else "mismatch"
                 )
-                row["evidence_url_or_location"] = SEC_INDEX_URL if is_sec else url
+                row["evidence_url_or_location"] = index_url
                 row["notes"] = "Compared displayed minute; source metadata may include seconds"
         except (OSError, ValueError, KeyError) as error:
             row["status"] = "not_verifiable"
@@ -182,9 +196,7 @@ def audit(template: Path, output: Path, manifest: Path, sec_cache: Path) -> dict
         row["reviewer"] = "Codex-assisted automated spot check"
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x", encoding="utf-8", newline="") as target:
-        writer = csv.DictWriter(
-            target, fieldnames=QA_COLUMNS, delimiter="\t", lineterminator="\n"
-        )
+        writer = csv.DictWriter(target, fieldnames=QA_COLUMNS, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     return {
